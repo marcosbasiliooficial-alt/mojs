@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vicentt Institucional</title>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+:root{--lime:#D7E844;--ink:#0B0C0E;--ink2:#15171A;--white:#F7F7F2;--gray:#A9ADB3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:P,sans-serif;color:var(--white)}
+.L{position:absolute;inset:0}
+.a{position:absolute;will-change:transform,opacity}
+.c{left:0;width:1080px;text-align:center}
+img{display:block}
+.noise{position:absolute;inset:0;pointer-events:none;opacity:.06;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 73% 61%,#fff 0 1px,transparent 1px 4px)}
+.kick{font-weight:600;font-size:36px;letter-spacing:12px;text-transform:uppercase;color:var(--lime)}
+.h1{font-weight:800;font-size:104px;line-height:1;letter-spacing:-2px}
+.h1 .l{color:var(--lime)}
+/* S2 */
+.panel{position:absolute;top:150px;width:354px;height:1240px;overflow:hidden;transform-origin:50% 100%}
+.panel .in{position:absolute;inset:-40px -40px;}
+.panel img{width:100%;height:100%;object-fit:cover}
+.strip{position:absolute;top:110px;width:14px;height:1320px;background:var(--lime)}
+.fadeB{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(180deg,rgba(11,12,14,0),var(--ink) 55%)}
+/* S3 */
+.bgimg{position:absolute;inset:0;overflow:hidden}
+.bgimg img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.78),rgba(11,12,14,.93) 45%,rgba(11,12,14,.97))}
+.svc{position:absolute;left:110px;width:860px;height:150px;display:flex;align-items:center;gap:38px}
+.ic{width:124px;height:124px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:66px;height:66px}
+.svc b{display:block;font-weight:800;font-size:58px;line-height:1.05}
+.svc span{display:block;font-size:34px;color:var(--gray);margin-top:4px}
+/* S4 */
+.card{position:absolute;left:80px;top:200px;width:920px;height:860px;border-radius:40px;overflow:hidden;border:8px solid var(--lime)}
+.card img{width:100%;height:100%;object-fit:cover}
+.unit{position:absolute;left:110px;width:860px;height:150px;display:flex;align-items:center;gap:34px;background:var(--ink2);border-radius:28px;padding:0 30px;border:2px solid #262a2f}
+.pin{width:96px;height:96px;border-radius:22px;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.pin svg{width:56px;height:56px}
+.unit b{display:block;font-weight:800;font-size:46px}
+.unit span{display:block;font-size:36px;color:var(--gray)}
+/* S5 */
+.glow{position:absolute;left:-200px;top:500px;width:1480px;height:1480px;border-radius:50%;background:radial-gradient(circle,rgba(215,232,68,.28),rgba(215,232,68,0) 60%)}
+#phone{position:absolute;left:245px;top:400px;width:590px;height:1242px;border-radius:76px;background:#000;padding:15px;
+  box-shadow:0 0 0 3px #2c2f33,0 40px 120px rgba(0,0,0,.7),0 0 90px rgba(215,232,68,.25)}
+#screen{position:relative;width:560px;height:1212px;border-radius:62px;overflow:hidden}
+#screen img{width:560px}
+#follow{position:absolute;left:21px;top:533px;width:152px;height:40px;border-radius:12px;background:#4A5DF9;color:#fff;
+  font-weight:600;font-size:19px;display:flex;align-items:center;justify-content:center}
+#finger{position:absolute;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.85);border:4px solid #fff;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.handle{font-weight:800;font-size:56px;color:var(--ink);background:var(--lime);border-radius:60px;padding:18px 46px;display:inline-block}
+/* S6 */
+#s6{background:var(--lime)}
+.row{position:absolute;left:150px;width:780px;height:128px;display:flex;border-radius:16px;overflow:hidden}
+.row .k{width:132px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.row .k svg{width:76px;height:76px}
+.row .v{flex:1;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.row .v b{font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+.row .v span{font-size:36px;line-height:1.15}
+.tel{font-size:76px!important;font-weight:400;letter-spacing:-1px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1: abertura de marca -->
+  <div class="L" id="s1">
+    <div class="a c" id="mono" style="top:420px"><img src="assets/mono.png" style="width:400px;margin:0 auto"></div>
+    <div class="a" id="word" style="left:150px;top:900px;width:780px"><img src="assets/wordmark.png" style="width:780px"></div>
+    <div class="a" id="slash" style="left:0;top:860px;width:16px;height:520px;background:var(--lime);box-shadow:0 0 40px var(--lime)"></div>
+    <div class="a c kick" id="tag" style="top:1440px">A barbearia da família</div>
+  </div>
+
+  <!-- S2: montagem de fotos -->
+  <div class="L" id="s2">
+    <div class="panel a" id="p1" style="left:0"><div class="in"><img id="i1" src="assets/cut.jpg"></div></div>
+    <div class="panel a" id="p2" style="left:363px"><div class="in"><img id="i2" src="assets/green.jpg"></div></div>
+    <div class="panel a" id="p3" style="left:726px"><div class="in"><img id="i3" src="assets/shave.jpg"></div></div>
+    <div class="strip a" id="st1" style="left:354px;width:9px"></div>
+    <div class="strip a" id="st2" style="left:717px;width:9px"></div>
+    <div class="fadeB"></div>
+    <div class="a c h1" id="t21" style="top:1380px;font-size:96px">Mais que um corte.</div>
+    <div class="a c h1" id="t22" style="top:1500px;font-size:124px"><span class="l">Sua identidade.</span></div>
+    <div class="a c" id="t23" style="top:1665px;font-size:38px;letter-spacing:8px;color:var(--gray)">ESTILO EM CADA DETALHE</div>
+  </div>
+
+  <!-- S3: serviços -->
+  <div class="L" id="s3">
+    <div class="bgimg a" id="bg3" style="inset:0"><img src="assets/steam.jpg"></div>
+    <div class="shade"></div>
+    <div class="a c kick" id="k3" style="top:250px">Muito mais que um corte</div>
+    <div class="a c h1" id="t31" style="top:330px;font-size:150px"><span class="l">é atitude.</span></div>
+    <div class="a c" id="t32" style="top:520px;font-size:38px;color:var(--gray)">Cuidado, estilo e autoestima em cada detalhe.</div>
+    <div class="svc a" id="v1" style="top:720px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div><div><b>Cortes modernos</b><span>do clássico ao degradê</span></div></div>
+    <div class="svc a" id="v2" style="top:900px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c5-1 10-5 14-11l3 2c-3 6-9 10-16 10z"/><path d="M17 5l2-2 2 2-2 2"/></svg></div><div><b>Barba na régua</b><span>toalha quente e navalha</span></div></div>
+    <div class="svc a" id="v3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="6" r="3"/><path d="M2.5 20v-2a5.5 5.5 0 0 1 11 0v2"/><circle cx="17.5" cy="10" r="2.2"/><path d="M14.5 20v-1.2a3 3 0 0 1 6 0V20"/></svg></div><div><b>Adulto e infantil</b><span>atendimento para toda a família</span></div></div>
+    <div class="svc a" id="v4" style="top:1260px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M3 11a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 16v3M19 16v3"/></svg></div><div><b>Ambiente moderno</b><span>conforto do começo ao fim</span></div></div>
+  </div>
+
+  <!-- S4: unidades -->
+  <div class="L" id="s4">
+    <div class="card a" id="card"><img id="store" src="assets/store.jpg"></div>
+    <div class="a c h1" id="t41" style="top:1110px;font-size:150px"><span class="l">2 unidades</span></div>
+    <div class="a c" id="t42" style="top:1270px;font-size:52px;font-weight:600">no Parque Amazônia · Goiânia</div>
+    <div class="unit a" id="u1" style="top:1400px"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>Unidade 1</b><span>Posto MA / T-15</span></div></div>
+    <div class="unit a" id="u2" style="top:1580px"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>Unidade 2</b><span>Posto RB / Cemaco</span></div></div>
+  </div>
+
+  <!-- S5: Instagram CTA -->
+  <div class="L" id="s5">
+    <div class="glow"></div>
+    <div class="a c" id="t51" style="top:130px;font-size:60px;font-weight:600">Siga a gente no</div>
+    <div class="a c h1" id="t52" style="top:205px;font-size:138px"><span class="l">Instagram</span></div>
+    <div class="a" id="phoneWrap" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="phone"><div id="screen"><img src="assets/profile.jpg"><div id="follow">Seguir</div></div></div>
+    </div>
+    <div class="a c" id="h5" style="top:1700px"><span class="handle">@vicenttbarbearia</span></div>
+    <div class="a" id="finger" style="left:0;top:0"></div>
+  </div>
+
+  <div class="L" id="wipeHost"></div>
+
+  <!-- S6: contato final -->
+  <div class="L" id="s6">
+    <div class="noise" style="opacity:.08"></div>
+    <div class="a" id="w6" style="left:220px;top:250px;width:640px"><img src="assets/wordmark.png" style="width:640px;filter:brightness(0)"></div>
+    <div class="row a" id="r1" style="top:740px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3 2.5 6.3 6 6.8l1.2-1.4-2-1-.8.8c-1-.4-2.2-1.6-2.6-2.6l.8-.8-1-2z"/></svg></div>
+      <div class="v"><span class="tel">62 99370-6226</span></div>
+    </div>
+    <div class="row a" id="r2" style="top:886px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div class="v"><b>Unidade 1 - Pq. Amazônia</b><span>Posto MA/T15</span></div>
+    </div>
+    <div class="row a" id="r3" style="top:1032px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div class="v"><b>Unidade 2 - Pq. Amazônia</b><span>Posto RB/Cemaco</span></div>
+    </div>
+    <div class="a c" id="sl" style="top:1250px;font-weight:800;font-size:66px;color:var(--ink);letter-spacing:-1px">A barbearia da família!</div>
+    <div class="a c" id="ig" style="top:1380px">
+      <span style="display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:var(--lime);border-radius:60px;padding:20px 44px;font-weight:600;font-size:50px">
+        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#D7E844" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#D7E844"/></svg>
+        @vicenttbarbearia</span></div>
+    <div class="a c" id="ig2" style="top:1530px;font-size:38px;font-weight:600;color:var(--ink);letter-spacing:6px">SIGA E AGENDE SEU HORÁRIO</div>
+    <div class="a c" id="m6" style="top:1640px"><img src="assets/mono.png" style="width:170px;margin:0 auto;filter:drop-shadow(0 0 0 #000)"></div>
+  </div>
+
+  <div class="noise"></div>
+</div>
+
+<script src="node_modules/@mojs/core/dist/mo.umd.js"></script>
+<script>
+const D = 20000, stage = document.getElementById('stage'), wipeHost = document.getElementById('wipeHost');
+const tl = new mojs.Timeline(); const add = x => tl.add(x);
+const EZ = {}; const ez = n => EZ[n] || (EZ[n] = n === 'linear' ? (k => k) : mojs.easing[n.split('.')[0]][n.split('.')[1]]);
+const DEF = { o:1, x:0, y:0, s:1, r:0, c:1, bl:0, kb:1 };
+
+// ---- trilhas de keyframes (determinísticas) ----
+const tracks = [];
+function T(sel, keys) {
+  const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+  let prev = { ...DEF };
+  keys = keys.map(([t, p, e]) => { prev = { ...prev, ...p }; return [t, prev, e || 'expo.out']; });
+  const useClip = keys.some(k => k[1].c !== 1), useBlur = keys.some(k => k[1].bl !== 0);
+  tracks.push({ el, keys, useClip, useBlur });
+}
+function sample(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+    const [t0, a] = keys[i-1], [t1, b, e] = keys[i];
+    const k = ez(e)((t - t0) / Math.max(1, t1 - t0)), o = {};
+    for (const p in b) o[p] = a[p] + (b[p] - a[p]) * k; return o;
+  }
+  return keys[keys.length-1][1];
+}
+function applyAll(t) {
+  for (const tr of tracks) {
+    const v = sample(tr.keys, t), st = tr.el.style;
+    st.opacity = v.o;
+    st.transform = `translate(${v.x}px,${v.y}px) rotate(${v.r}deg) scale(${v.s})`;
+    if (tr.useClip) st.clipPath = `inset(0 ${(1 - v.c) * 100}% 0 0)`;
+    if (tr.useBlur) st.filter = `blur(${v.bl}px)`;
+  }
+}
+// entra / sai
+function IO(sel, tin, tout, from = { y:90 }, dur = 700, to = { y:-70 }) {
+  const k = [[tin, { o:0, x:0, y:0, s:1, r:0, ...from }], [tin + dur, { o:1, x:0, y:0, s:1, r:0 }, 'expo.out']];
+  if (tout != null) k.push([tout, {}], [tout + 420, { o:0, ...to }, 'cubic.in']);
+  T(sel, k);
+}
+const ring = (x, y, delay, r, opt = {}) => add(new mojs.Shape({ parent: opt.parent || stage, left:x, top:y, shape:'circle', fill:'none',
+  stroke: opt.color || '#D7E844', radius:{ [opt.r0 || 0]: r }, strokeWidth:{ [opt.sw || 16]: 0 }, opacity:{1:0}, duration: opt.dur || 1000, delay, easing:'cubic.out', isShowEnd:false }));
+const burst = (x, y, delay, r, n = 14, shape = ['circle','line'], parent = stage, colors = ['#D7E844','#F7F7F2']) => add(new mojs.Burst({
+  parent, left:x, top:y, radius:{ [r*0.25]: r }, count:n, timeline:{ delay }, isShowEnd:false,
+  children:{ shape, stroke:colors, fill:colors, radius:{ 16:0 }, strokeWidth:{ 6:0 }, duration:1000, easing:'cubic.out', degreeShift:'rand(-20,20)' } }));
+
+class Heart extends mojs.CustomShape { getShape(){ return '<path d="M50 88 C20 66 4 50 4 30 C4 14 16 4 30 4 C40 4 46 10 50 18 C54 10 60 4 70 4 C84 4 96 14 96 30 C96 50 80 66 50 88Z"/>'; } }
+mojs.addShape('heart', Heart);
+
+// ===== S1  0 – 3.0s : abertura de marca
+ring(540, 620, 150, 280, { sw:22 }); ring(540, 620, 380, 420, { color:'#F7F7F2', sw:6, dur:1200 });
+T('#mono', [[200,{o:0,s:0.2,r:-90}],[1000,{o:1,s:1,r:0},'back.out'],[1500,{}],[2100,{y:-120,s:0.62},'cubic.inout'],[2800,{}],[3150,{o:0,s:0.5},'cubic.in']]);
+burst(540, 620, 700, 380, 16);
+T('#word', [[1450,{c:0,o:1}],[2150,{c:1},'cubic.inout'],[2800,{}],[3150,{o:0,s:1.08},'cubic.in']]);
+T('#slash', [[1400,{o:0,x:140,r:18}],[1450,{o:1}],[2150,{x:950},'cubic.inout'],[2350,{o:0,x:1000},'cubic.out']]);
+burst(950, 1120, 2150, 220, 10);
+IO('#tag', 2050, 2780, { y:40 }, 600, { y:0 });
+
+// ===== S2  3.0 – 6.8s : montagem
+[['#p1',3000],['#p2',3150],['#p3',3300]].forEach(([s,t],i) => {
+  T(s, [[t,{y:1500}],[t+900,{y:0},'expo.out'],[6450+i*80,{}],[6950+i*80,{y:-1600},'cubic.in']]);
+});
+// ken burns internos
+T('#i1', [[3000,{s:1.25}],[6900,{s:1.02},'linear']]);
+T('#i2', [[3150,{s:1.02,y:40}],[6900,{s:1.2,y:-20},'linear']]);
+T('#i3', [[3300,{s:1.25,x:30}],[6900,{s:1.05,x:-20},'linear']]);
+T('#st1', [[3350,{y:-1500}],[4150,{y:0},'expo.out'],[6450,{}],[6900,{y:1700},'cubic.in']]);
+T('#st2', [[3500,{y:1500}],[4300,{y:0},'expo.out'],[6500,{}],[6950,{y:-1700},'cubic.in']]);
+IO('#t21', 3700, 6400, { x:-300, y:0 }, 700, { x:300, y:0 });
+IO('#t22', 4050, 6450, { s:0.5, y:0 }, 800, { x:-300, y:0 });
+IO('#t23', 4500, 6500, { y:30 });
+burst(540, 1580, 4200, 520, 20);
+
+// ===== S3  6.8 – 10.4s : serviços
+T('#bg3', [[6700,{o:0,s:1.3}],[7300,{o:1,s:1.18},'cubic.out'],[10200,{s:1.0},'linear'],[10600,{o:0},'cubic.in']]);
+IO('#k3', 7000, 10050, { y:30 });
+IO('#t31', 7200, 10100, { s:0.3, y:0 }, 800);
+ring(540, 420, 7300, 560, { sw:10 });
+IO('#t32', 7550, 10100, { y:30 });
+['#v1','#v2','#v3','#v4'].forEach((s,i) => { IO(s, 7800 + i*220, 10050 + i*60, { x:900, y:0 }, 800, { x:-900, y:0 }); burst(172, 795 + i*180, 8050 + i*220, 140, 8); });
+
+// ===== S4  10.4 – 13.6s : unidades
+T('#card', [[10450,{o:0,s:0.6,r:-4,y:200}],[11250,{o:1,s:1,r:0,y:0},'expo.out'],[13200,{}],[13650,{o:0,y:-300,s:0.9},'cubic.in']]);
+T('#store', [[10450,{s:1.35}],[13600,{s:1.05},'cubic.out']]);
+ring(540, 630, 10700, 640, { sw:14 });
+IO('#t41', 10850, 13250, { s:0.4, y:0 }, 800);
+IO('#t42', 11100, 13300, { y:40 });
+IO('#u1', 11350, 13350, { x:-900, y:0 }, 800);
+IO('#u2', 11600, 13400, { x:-900, y:0 }, 800);
+burst(208, 1475, 11650, 150, 8); burst(208, 1655, 11900, 150, 8);
+
+// ===== S5  13.6 – 17.0s : Instagram CTA (toque em "Seguir")
+// botão "Seguir" fica em (357, 973) no palco
+const BX = 260 + 97, BY = 435 + 553;
+IO('#t51', 13700, 16250, { y:40 });
+IO('#t52', 13850, 16300, { s:0.5, y:0 }, 800);
+const pw = document.getElementById('phoneWrap'); pw.style.transformOrigin = `${BX}px ${BY}px`;
+T('#phoneWrap', [[13700,{y:1500,r:8}],[14600,{y:0,r:0},'expo.out'],[14900,{}],[15400,{s:1.55},'cubic.inout'],[16300,{}],[16700,{s:1.7},'cubic.in']]);
+T('#finger', [[15100,{o:0,x:BX+260,y:BY+420,s:1}],[15300,{o:1}],[15750,{x:BX-39,y:BY-39},'cubic.inout'],[15850,{s:0.75},'cubic.out'],[15950,{s:1},'cubic.out'],[16200,{o:0,x:BX+120,y:BY+160},'cubic.inout']]);
+IO('#h5', 14400, 14800, { y:60, s:0.6 }, 600, { y:60 });
+const follow = document.getElementById('follow');
+ring(BX, BY, 15850, 170, { color:'#ffffff', sw:10, dur:700 });
+burst(BX, BY, 15880, 330, 12, ['heart'], stage, ['#D7E844','#ff4f6d','#ffffff']);
+// wipe verde-limão a partir do botão → tela final
+add(new mojs.Shape({ parent:wipeHost, left:BX, top:BY, shape:'circle', fill:'#D7E844', stroke:'none', radius:{0:2300}, duration:750, delay:16250, easing:'cubic.in', isShowStart:false }));
+
+// ===== S6  16.9 – 20s : contato
+const s6 = document.getElementById('s6');
+T(s6, [[16950,{o:0}],[16990,{o:1}]]);
+T('#w6', [[17000,{c:0,o:1}],[17650,{c:1},'cubic.inout']]);
+IO('#r1', 17350, null, { x:-900, y:0 }, 700);
+IO('#r2', 17520, null, { x: 900, y:0 }, 700);
+IO('#r3', 17690, null, { x:-900, y:0 }, 700);
+IO('#sl', 17950, null, { s:0.6, y:0 }, 700);
+IO('#ig', 18200, null, { y:80 }, 700);
+IO('#ig2', 18450, null, { y:30 });
+T('#m6', [[18500,{o:0,s:0,r:-120}],[19200,{o:1,s:1,r:0},'back.out']]);
+burst(540, 1460, 18450, 520, 18, ['circle','line'], s6, ['#0B0C0E','#ffffff']);
+
+add(new mojs.Tween({ duration:D }));
+
+window.seek = (t) => {
+  tl.setProgress(Math.min(t / D, 0.99999));
+  applyAll(t);
+  const on = t >= 15880;
+  follow.textContent = on ? 'Seguindo' : 'Seguir';
+  follow.style.background = on ? '#2B2D31' : '#4A5DF9';
+  // camadas só visíveis em suas janelas (evita sobreposição)
+  const vis = { s1:[0,3300], s2:[2900,7100], s3:[6600,10700], s4:[10300,13800], s5:[13600,17100], s6:[16950,D+1] };
+  for (const id in vis) document.getElementById(id).style.visibility = (t >= vis[id][0] && t <= vis[id][1]) ? 'visible' : 'hidden';
+  wipeHost.style.visibility = (t >= 16200 && t <= 17100) ? 'visible' : 'hidden';
+};
+window.seek(0);
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(()=>{}))]).then(() => true);
+</script>
+</body>
+</html>
