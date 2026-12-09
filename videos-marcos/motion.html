@@ -279,18 +279,38 @@ function draw(t) {
    VÍDEO 1 — "SEU POST TEM CARA DE IA"
    ====================================================================== */
 const VIDEOS = {};
+/* ---------- blocos com foto + número 3D ---------- */
+function cover(c, img, x, y, w, h, z = 1) {
+  const s = Math.max(w / img.width, h / img.height) * z, iw = img.width * s, ih = img.height * s;
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(img, x + w / 2 - iw / 2, y + h / 2 - ih / 2, iw, ih); c.restore();
+}
+function numberShot(c, lt, o) { // foto no alto que funde no fundo + selo + número 3D
+  const base = o.dark ? '10,10,12' : '244,243,239';
+  photo(c, IMG[o.img], lt, { z0: 1.12, z1: 1.0, dur: 3, h: o.h ?? 1250 });
+  fade(c, (o.h ?? 1250) - 520, o.h ?? 1250, `rgba(${base},0)`, `rgba(${base},1)`);
+  label(c, lt, o.label, 90, 140, { t0: 0, size: 56, bg: o.dark ? OR : INK });
+  chrome(c, o.num, 540, o.ny ?? 960, o.ns ?? 440, o.variant, lt, { t0: 0.05, glow: o.dark ? 'rgba(255,90,10,.4)' : 'rgba(0,0,0,.3)' });
+}
+function svgLogo(c, img, cx, y, w, k) { if (!img || k <= 0) return; const h = w * img.height / img.width; c.save(); c.globalAlpha = k; c.drawImage(img, cx - w / 2, y + (1 - k) * 30, w, h); c.restore(); }
+
+/* ======================================================================
+   VÍDEO 1 — "SEU POST TEM CARA DE IA"
+   ====================================================================== */
 VIDEOS.cara = () => ({
-  tempo: 1.18, lead: 0.3, duration: 41.4,
+  tempo: 1.18, lead: 0.3, duration: 41.4, use3D: true,
+  imgs: { feed: 'img/cara/feed.jpg', monitores: 'img/cara/monitores.jpg', moodboard: 'img/cara/moodboard.jpg', r1: 'img/cara/r1.jpg', r2: 'img/cara/r2.jpg', r3: 'img/cara/r3.jpg', luxo: 'img/cara/luxo.jpg' },
   shots: [
     // (1) HOOK
-    { at: -0.3, bg: 'dark', scene: 1, draw(c, lt) {
-      text(c, lt, ['CARA DE'], { y: 560, size: 270, color: '#fff', t0: 0.05 });
-      chrome(c, 'IA', 540, 1080, 560, 'orange', lt, { t0: 0.95, glow: 'rgba(255,90,10,.35)' });
+    { at: -0.3, bg: 'dark', draw(c, lt) {
+      photo(c, IMG.feed, lt, { z0: 1.2, z1: 1.04, dur: 3.4 }); veil(c, 'rgba(8,8,10,.55)');
+      fade(c, 1200, 1920, 'rgba(10,10,12,0)', 'rgba(10,10,12,.95)');
+      text(c, lt, ['CARA DE'], { y: 420, size: 260, color: '#fff', t0: 0.05 });
+      chrome(c, 'IA', 540, 1080, 560, 'orange', lt, { t0: 0.8, glow: 'rgba(255,90,10,.45)' });
       if ((lt > 0.9 && lt < 1.0) || (lt > 2.2 && lt < 2.28)) glitch(c, Math.floor(lt * 40), 0.8);
     } },
     // (2) DOR — carrosséis genéricos lado a lado
-    { at: 3.57, bg: 'light', scene: 2, draw(c, lt) {
-      const z = lerp(1.0, 0.42, eInOut(prog(lt, 1.8, 6.8)));   // zoom out mostra a repetição
+    { at: 3.57, bg: 'light', draw(c, lt) {
+      const z = lerp(1.0, 0.42, eInOut(prog(lt, 1.8, 6.8)));
       c.save(); c.translate(540, 1010); c.scale(z, z);
       const cw = 300, ch = 375, gap = 26;
       for (let r = -4; r <= 4; r++) for (let q = -4; q <= 4; q++) {
@@ -301,41 +321,37 @@ VIDEOS.cara = () => ({
         c.save(); c.translate(x + cw / 2, y + ch / 2); c.scale(k, k); genericCard(c, -cw / 2, -ch / 2, cw, ch); c.restore();
       }
       c.restore();
-      // faixa de leitura
       const tl = (s) => (s - 3.57) / 1.18;
       [[['MESMO GRADIENTE'], tl(6.72)], [['MESMO BRILHO'], tl(8.12)], [['MESMO LAYOUT'], tl(8.72)]].forEach(([l, t0], i, arr) => {
         const next = i < arr.length - 1 ? arr[i + 1][1] : tl(9.88);
         if (lt < t0 || lt >= next) return;
-        c.save(); c.fillStyle = INK; c.fillRect(0, 1640, W, 150); c.restore();
+        c.fillStyle = INK; c.fillRect(0, 1640, W, 150);
         text(c, lt, l, { y: 1652, size: 120, color: '#fff', t0 });
       });
       if (lt >= tl(9.88)) {
-        c.save(); c.fillStyle = INK; c.fillRect(0, 1520, W, 270); c.restore();
+        c.fillStyle = INK; c.fillRect(0, 1520, W, 270);
         text(c, lt, ['MAIS RÁPIDO...'], { y: 1540, size: 110, color: '#fff', t0: tl(9.88) });
         text(c, lt, ['E MAIS GENÉRICO.'], { y: 1650, size: 120, color: OR, t0: tl(11.89) });
       }
     } },
-    // (3) POR QUÊ — prompts iguais -> mesma arte, "MÉDIA" em chrome
-    { at: 13.05, bg: 'dark', scene: 3, draw(c, lt) {
+    // (3) POR QUÊ — prompts iguais -> mesma arte, "MÉDIA" 3D
+    { at: 13.05, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 13.05) / 1.18;
+      photo(c, IMG.monitores, lt, { z0: 1.05, z1: 1.18, dur: 8 }); veil(c, 'rgba(8,8,10,.72)');
       text(c, lt, ['O PROBLEMA', 'NÃO É A IA.'], { y: 230, size: 150, color: '#fff', t0: 0.05, accent: { IA: OR } });
-      // diagrama
       const ky = 820;
       for (let i = 0; i < 4; i++) {
         const k = eOutExpo(prog(lt, 0.5 + i * 0.12, 0.9 + i * 0.12));
         const y = 640 + i * 120;
         c.save(); c.globalAlpha = k; c.translate((1 - k) * -80, 0);
-        rr(c, 70, y, 300, 84, 42); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.stroke();
+        rr(c, 70, y, 300, 84, 42); c.fillStyle = 'rgba(10,10,12,.6)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.stroke();
         c.fillStyle = 'rgba(255,255,255,.75)'; rr(c, 110, y + 26, 150, 14, 7); c.fill(); rr(c, 110, y + 48, 210, 12, 6); c.fill();
-        // fio até o núcleo
         const f = prog(lt, 0.9 + i * 0.1, 1.5 + i * 0.1);
         c.strokeStyle = OR; c.lineWidth = 4; c.beginPath(); c.moveTo(370, y + 42); c.lineTo(lerp(370, 500, f), lerp(y + 42, ky, f)); c.stroke();
-        // pulso viajando
         const pp = ((lt * 0.9 + i * 0.25) % 1);
         if (f >= 1) { c.fillStyle = '#fff'; c.beginPath(); c.arc(lerp(370, 500, pp), lerp(y + 42, ky, pp), 7, 0, 7); c.fill(); }
         c.restore();
       }
-      // núcleo
       const kc = eBack(prog(lt, 1.2, 1.6));
       if (kc > 0) {
         c.save(); c.translate(540, ky); c.scale(kc, kc); c.rotate(lt * 0.6);
@@ -343,7 +359,6 @@ VIDEOS.cara = () => ({
         for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; c.lineTo(Math.cos(a) * 70, Math.sin(a) * 70); } c.closePath(); c.stroke();
         c.rotate(-lt * 1.2); c.fillStyle = OR; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill(); c.restore();
       }
-      // saídas idênticas
       for (let i = 0; i < 4; i++) {
         const k = eBack(prog(lt, 1.7 + i * 0.12, 2.1 + i * 0.12));
         if (k <= 0) continue;
@@ -351,48 +366,51 @@ VIDEOS.cara = () => ({
         c.strokeStyle = 'rgba(255,90,10,.6)'; c.lineWidth = 3; c.beginPath(); c.moveTo(610, ky); c.lineTo(760, y + 50); c.stroke();
         c.save(); c.translate(860, y + 50); c.scale(k, k); genericCard(c, -64, -50, 128, 100); c.restore();
       }
-      chrome(c, 'MÉDIA', 540, 1370, 330, 'silver', lt, { t0: tl(18.0), glow: 'rgba(255,255,255,.18)' });
+      chrome(c, 'MÉDIA', 540, 1340, 230, 'silver', lt, { t0: tl(18.0), glow: 'rgba(0,0,0,.5)' });
       text(c, lt, ['SEM A SUA SELEÇÃO,', 'O RESULTADO É O GENÉRICO.'], { y: 1560, size: 86, color: '#fff', t0: tl(19.76), stagger: tl(20.92) - tl(19.76), accent: { 'GENÉRICO': OR } });
     } },
-    // (4) ENSINO — intro
-    { at: 22.65, bg: 'light', scene: 4, draw(c, lt) {
+    // (4) ENSINO — intro com moodboard
+    { at: 22.65, bg: 'light', draw(c, lt) {
       const tl = (s) => (s - 22.65) / 1.18;
-      text(c, lt, ['O DIFERENCIAL', 'NÃO TÁ NO PROMPT.'], { y: 600, size: 150, color: INK, t0: 0.05 });
-      text(c, lt, ['TÁ NA SUA BASE.'], { y: 1000, size: 170, color: OR, t0: tl(24.59) });
+      photo(c, IMG.moodboard, lt, { z0: 1.0, z1: 1.12, dur: 3, h: 1150 });
+      fade(c, 650, 1150, 'rgba(244,243,239,0)', 'rgba(244,243,239,1)');
+      text(c, lt, ['O DIFERENCIAL', 'NÃO TÁ NO PROMPT.'], { y: 1120, size: 130, color: INK, t0: 0.05 });
+      text(c, lt, ['TÁ NA SUA BASE.'], { y: 1430, size: 160, color: OR, t0: tl(24.59) });
     } },
     // regra 1
-    { at: 25.88, bg: 'dark', scene: 4, draw(c, lt) {
-      chrome(c, '1', 540, 720, 700, 'orange', lt, { t0: 0, glow: 'rgba(255,90,10,.3)' });
-      text(c, lt, ['ALIMENTA A IA COM', 'AS SUAS REFERÊNCIAS.'], { y: 1260, size: 120, color: '#fff', t0: 0.25, accent: { 'REFERÊNCIAS': OR } });
+    { at: 25.88, bg: 'dark', draw(c, lt) {
+      numberShot(c, lt, { dark: true, img: 'r1', label: 'REGRA', num: '1', variant: 'orange' });
+      text(c, lt, ['ALIMENTA A IA COM', 'AS SUAS REFERÊNCIAS.'], { y: 1360, size: 120, color: '#fff', t0: 0.25, accent: { 'REFERÊNCIAS': OR } });
     } },
     // regra 2
-    { at: 28.88, bg: 'light', scene: 4, draw(c, lt) {
-      chrome(c, '2', 540, 720, 700, 'silver', lt, { t0: 0 });
-      text(c, lt, ['REVISA COMO DIRETOR,', 'NÃO COMO OPERADOR.'], { y: 1260, size: 120, color: INK, t0: 0.25, accent: { 'DIRETOR': OR } });
+    { at: 28.88, bg: 'light', draw(c, lt) {
+      numberShot(c, lt, { dark: false, img: 'r2', label: 'REGRA', num: '2', variant: 'silver' });
+      text(c, lt, ['REVISA COMO DIRETOR,', 'NÃO COMO OPERADOR.'], { y: 1360, size: 120, color: INK, t0: 0.25, accent: { 'DIRETOR': OR } });
     } },
     // regra 3
-    { at: 32.16, bg: 'dark', scene: 4, draw(c, lt) {
+    { at: 32.16, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 32.16) / 1.18;
-      chrome(c, '3', 540, 680, 640, 'orange', lt, { t0: 0, glow: 'rgba(255,90,10,.3)' });
-      text(c, lt, ['DEIXA O HUMANO APARECER.'], { y: 1170, size: 120, color: '#fff', t0: 0.25, accent: { 'HUMANO': OR } });
+      numberShot(c, lt, { dark: true, img: 'r3', label: 'REGRA', num: '3', variant: 'orange', h: 1100, ny: 860, ns: 400 });
+      text(c, lt, ['DEIXA O HUMANO APARECER.'], { y: 1190, size: 110, color: '#fff', t0: 0.25, accent: { 'HUMANO': OR } });
       ['HISTÓRIA REAL,', 'CLIENTE REAL,', 'ERRO REAL.'].forEach((l, i) => {
-        const t0 = tl([34.76, 35.8, 36.72][i]);
-        text(c, lt, [l], { y: 1360 + i * 110, size: 96, color: i === 2 ? OR : 'rgba(255,255,255,.9)', t0, weight: 800 });
+        text(c, lt, [l], { y: 1370 + i * 105, size: 92, color: i === 2 ? OR : 'rgba(255,255,255,.9)', t0: tl([34.76, 35.8, 36.72][i]), weight: 800 });
       });
     } },
     // (5) VIRADA
-    { at: 37.69, bg: 'dark', scene: 5, draw(c, lt) {
+    { at: 37.69, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 37.69) / 1.18;
-      text(c, lt, ['A TECNOLOGIA ACELERA.'], { y: 300, size: 90, color: 'rgba(255,255,255,.7)', t0: 0.02, weight: 800 });
+      photo(c, IMG.luxo, lt, { z0: 1.15, z1: 1.0, dur: 3.5 }); veil(c, 'rgba(8,8,10,.55)');
+      text(c, lt, ['A TECNOLOGIA ACELERA.'], { y: 260, size: 90, color: 'rgba(255,255,255,.85)', t0: 0.02, weight: 800 });
       text(c, lt, ['FEITO POR'], { y: 640, size: 190, color: '#fff', t0: tl(39.4) });
-      chrome(c, 'HUMANO', 540, 1030, 300, 'silver', lt, { t0: tl(39.4) + 0.2, glow: 'rgba(255,90,10,.35)' });
+      chrome(c, 'HUMANO', 540, 1030, 185, 'silver', lt, { t0: tl(39.4) + 0.15, glow: 'rgba(0,0,0,.5)' });
       text(c, lt, ['VIROU LUXO'], { y: 1210, size: 190, color: OR, t0: tl(39.4) + 0.45 });
     } },
     // (6) CTA
-    { at: 41.46, bg: 'light', scene: 6, draw(c, lt) {
+    { at: 41.46, bg: 'light', draw(c, lt) {
       const tl = (s) => (s - 41.46) / 1.18;
+      c.save(); c.globalAlpha = .12; photo(c, IMG.moodboard, lt, { z0: 1.2, z1: 1.3, dur: 3 }); c.restore();
       text(c, lt, ['COMENTA'], { y: 380, size: 150, color: INK, t0: 0.02 });
-      chrome(c, 'CARA DE IA', 540, 720, 250, 'orange', lt, { t0: 0.2 });
+      chrome(c, 'CARA DE IA', 540, 720, 160, 'orange', lt, { t0: 0.15, glow: 'rgba(0,0,0,.25)' });
       text(c, lt, ['SE VOCÊ JÁ PERCEBEU ISSO.'], { y: 880, size: 84, color: INK, t0: tl(42.68), weight: 800 });
       label(c, lt, 'SEGUE O PERFIL', 540, 1110, { t0: tl(44.28), align: 'center', size: 52 });
       text(c, lt, ['TODA SEMANA EU DESTRINCHO', 'UM BRIEFING REAL.'], { y: 1250, size: 84, color: INK, t0: tl(45.33), weight: 800, accent: { BRIEFING: OR } });
@@ -405,116 +423,102 @@ VIDEOS.cara = () => ({
    VÍDEO 2 — "O GOOGLE APOSENTOU O VEO"
    ====================================================================== */
 VIDEOS.omni = () => ({
-  tempo: 1.12, lead: 0.3, duration: 41.2,
+  tempo: 1.12, lead: 0.3, duration: 41.2, use3D: true,
+  imgs: { editor: 'img/omni/editor.jpg', chuva: 'img/omni/chuva.jpg', sol: 'img/omni/sol.jpg', p1: 'img/omni/passo1.jpg', p2: 'img/omni/passo2.jpg', p3: 'img/omni/passo3.jpg', conversa: 'img/omni/conversa.jpg',
+          google: 'img/logos/google.svg', gIcon: 'img/logos/google-icon.svg', gemini: 'img/logos/google-gemini.svg', gemIcon: 'img/logos/google-gemini-icon.svg' },
   shots: [
-    { at: -0.3, bg: 'light', scene: 1, draw(c, lt) {
-      // detalhes laranja
-      c.save(); c.fillStyle = OR; c.fillRect(70, 430, 160 * eOutExpo(prog(lt, 0, .5)), 14); c.fillRect(W - 230, 1560, 160 * eOutExpo(prog(lt, .3, .8)), 14); c.restore();
-      text(c, lt, ['ADEUS,', 'VEO'], { y: 480, size: 300, color: INK, t0: 0.05, stagger: 0.25 });
-      // risco laranja sobre "VEO"
+    // (1) HOOK — logo Google, "ADEUS, VEO" riscado, Gemini + OMNI 3D
+    { at: -0.3, bg: 'light', draw(c, lt) {
+      svgLogo(c, IMG.google, 540, 200, 400, eOutExpo(prog(lt, 0.05, 0.5)));
+      text(c, lt, ['ADEUS,', 'VEO'], { y: 400, size: 250, color: INK, t0: 0.2, stagger: 0.25 });
       const ks = eOutExpo(prog(lt, 1.1, 1.5));
-      c.save(); c.strokeStyle = OR; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(330, 900); c.lineTo(330 + 420 * ks, 860); c.stroke(); c.restore();
-      chrome(c, 'OMNI', 540, 1300, 380, 'silver', lt, { t0: 1.75, glow: 'rgba(255,90,10,.25)' });
+      c.save(); c.strokeStyle = OR; c.lineWidth = 24; c.lineCap = 'round'; c.beginPath(); c.moveTo(360, 760); c.lineTo(360 + 360 * ks, 720); c.stroke(); c.restore();
+      const kg = eOutExpo(prog(lt, 1.6, 2.1));
+      if (kg > 0) { c.save(); c.translate(540, 960); c.rotate((1 - kg) * -2 + Math.sin(lt * 1.5) * 0.08); c.scale(kg, kg); c.drawImage(IMG.gemIcon, -70, -70, 140, 140); c.restore(); }
+      svgLogo(c, IMG.gemini, 540, 1050, 300, eOutExpo(prog(lt, 1.8, 2.3)));
+      chrome(c, 'OMNI', 540, 1460, 300, 'silver', lt, { t0: 1.9, glow: 'rgba(0,0,0,.25)' });
     } },
-    // (2) DOR — timeline de edição com cortes sendo apagados
-    { at: 4.64, bg: 'dark', scene: 2, draw(c, lt) {
+    // (2) DOR — editor cansado + timeline com cortes sendo apagados
+    { at: 4.64, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 4.64) / 1.12;
-      const x0 = 90, w = 900, y0 = 760;
-      c.save(); rr(c, x0 - 20, y0 - 90, w + 40, 640, 28); c.fillStyle = '#141418'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 2; c.stroke();
-      // régua
-      c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i <= 30; i++) c.fillRect(x0 + i * 30, y0 - 50, 2, i % 5 ? 12 : 24);
+      photo(c, IMG.editor, lt, { z0: 1.0, z1: 1.12, dur: 6.5 }); veil(c, 'rgba(8,8,10,.45)');
+      fade(c, 0, 620, 'rgba(10,10,12,.9)', 'rgba(10,10,12,0)'); fade(c, 1000, 1920, 'rgba(10,10,12,0)', 'rgba(10,10,12,.95)');
+      const x0 = 90, w = 900, y0 = 1080;
+      c.save(); rr(c, x0 - 20, y0 - 70, w + 40, 420, 24); c.fillStyle = 'rgba(20,20,24,.85)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i <= 30; i++) c.fillRect(x0 + i * 30, y0 - 40, 2, i % 5 ? 10 : 20);
       for (let tr = 0; tr < 4; tr++) {
         let x = x0;
         for (let k = 0; k < 9; k++) {
           const cwid = 60 + rnd(tr * 31 + k) * 90, id = tr * 9 + k;
-          const del = 0.6 + rnd(id * 3.3) * 5.2;          // quando esse corte é apagado
-          const kd = prog(lt, del, del + 0.25);
-          if (kd < 1) {
-            const col = tr === 3 ? '#2d6a4f' : k % 3 === 0 ? OR : '#3a3f4b';
-            c.globalAlpha = 1 - kd; rr(c, x, y0 + tr * 120, Math.max(4, (cwid - 6) * (1 - kd)), 96, 12);
-            c.fillStyle = kd > 0 ? '#ff2d2d' : col; c.fill(); c.globalAlpha = 1;
-          }
-          x += cwid * (1 - eOut3(kd) * 0.9);
-          if (x > x0 + w) break;
+          const del = 0.6 + rnd(id * 3.3) * 5.2, kd = prog(lt, del, del + 0.25);
+          if (kd < 1) { const col = tr === 3 ? '#2d6a4f' : k % 3 === 0 ? OR : '#3a3f4b';
+            c.globalAlpha = 1 - kd; rr(c, x, y0 + tr * 82, Math.max(4, (cwid - 6) * (1 - kd)), 66, 10); c.fillStyle = kd > 0 ? '#ff2d2d' : col; c.fill(); c.globalAlpha = 1; }
+          x += cwid * (1 - eOut3(kd) * 0.9); if (x > x0 + w) break;
         }
       }
-      // playhead
-      const ph = x0 + ((lt * 160) % w);
-      c.fillStyle = OR; c.fillRect(ph, y0 - 70, 4, 580); c.beginPath(); c.moveTo(ph - 16, y0 - 80); c.lineTo(ph + 20, y0 - 80); c.lineTo(ph + 2, y0 - 56); c.fill();
+      const ph = x0 + ((lt * 160) % w); c.fillStyle = OR; c.fillRect(ph, y0 - 55, 4, 390);
       c.restore();
-      text(c, lt, ['CLIPE POR CLIPE,'], { y: 300, size: 150, color: '#fff', t0: tl(6.48) });
-      text(c, lt, ['REFAZENDO RENDER...'], { y: 450, size: 120, color: OR, t0: tl(8.12) });
-      text(c, lt, ['E NO FIM O VÍDEO SAÍA', 'COM A CARA DE TODO MUNDO.'], { y: 1500, size: 90, color: '#fff', t0: tl(9.24), stagger: tl(10.36) - tl(9.24), weight: 800 });
+      text(c, lt, ['CLIPE POR CLIPE,'], { y: 170, size: 150, color: '#fff', t0: tl(6.48) });
+      text(c, lt, ['REFAZENDO RENDER...'], { y: 320, size: 120, color: OR, t0: tl(8.12) });
+      text(c, lt, ['E NO FIM O VÍDEO SAÍA', 'COM A CARA DE TODO MUNDO.'], { y: 1560, size: 90, color: '#fff', t0: tl(9.24), stagger: tl(10.36) - tl(9.24), weight: 800 });
     } },
-    // (3) POR QUÊ — balão de diálogo: noite chuvosa vira pôr do sol dourado
-    { at: 12.17, bg: 'light', scene: 3, draw(c, lt) {
+    // (3) POR QUÊ — chuva vira pôr do sol com um pedido
+    { at: 12.17, bg: 'light', draw(c, lt) {
       const tl = (s) => (s - 12.17) / 1.12;
-      text(c, lt, ['NÃO É SÓ MAIS', 'UM GERADOR.'], { y: 210, size: 130, color: INK, t0: 0.05, accent: { GERADOR: OR } });
-      // quadro da cena
-      const fx = 140, fy = 600, fw = 800, fh = 640;
-      const wipe = eInOut(prog(lt, tl(17.2), tl(18.6)));
+      text(c, lt, ['NÃO É SÓ MAIS', 'UM GERADOR.'], { y: 170, size: 130, color: INK, t0: 0.05, accent: { GERADOR: OR } });
+      const fx = 120, fy = 520, fw = 840, fh = 760;
+      const wipe = eInOut(prog(lt, tl(17.2), tl(18.6))), z = lerp(1.0, 1.08, prog(lt, 0, 8));
       c.save(); rr(c, fx, fy, fw, fh, 34); c.clip();
-      // noite chuvosa
-      let g = c.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#0b1424'); g.addColorStop(1, '#1d2b45');
-      c.fillStyle = g; c.fillRect(fx, fy, fw, fh);
-      c.strokeStyle = 'rgba(170,200,255,.45)'; c.lineWidth = 2;
-      for (let i = 0; i < 90; i++) { const x = fx + rnd(i) * fw, y = fy + ((rnd(i + .5) * fh + lt * 900) % fh); c.beginPath(); c.moveTo(x, y); c.lineTo(x - 8, y + 34); c.stroke(); }
-      // pôr do sol (revelado em diagonal)
+      cover(c, IMG.chuva, fx, fy, fw, fh, z);
       c.save(); c.beginPath(); const wx = lerp(fx - 400, fx + fw + 400, wipe);
       c.moveTo(fx - 400, fy); c.lineTo(wx, fy); c.lineTo(wx - 300, fy + fh); c.lineTo(fx - 400, fy + fh); c.closePath(); c.clip();
-      g = c.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#ff8a1f'); g.addColorStop(.55, '#ffc35a'); g.addColorStop(1, '#ff6a00');
-      c.fillStyle = g; c.fillRect(fx, fy, fw, fh);
-      const sun = c.createRadialGradient(fx + fw * .5, fy + fh * .62, 10, fx + fw * .5, fy + fh * .62, 260);
-      sun.addColorStop(0, 'rgba(255,250,220,1)'); sun.addColorStop(.35, 'rgba(255,230,150,.9)'); sun.addColorStop(1, 'rgba(255,200,90,0)');
-      c.fillStyle = sun; c.fillRect(fx, fy, fw, fh);
-      c.restore();
-      // prédios (mesmos nas duas versões)
-      c.fillStyle = '#0a0a0c';
-      for (let i = 0; i < 9; i++) { const bw = 70 + rnd(i * 4) * 60, bh = 120 + rnd(i * 9) * 260; c.fillRect(fx + i * 92 - 10, fy + fh - bh, bw, bh); }
-      c.fillRect(fx, fy + fh - 40, fw, 40);
+      cover(c, IMG.sol, fx, fy, fw, fh, z); c.restore();
+      if (wipe > 0 && wipe < 1) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.moveTo(wx, fy); c.lineTo(wx - 300, fy + fh); c.stroke(); }
       c.restore();
       rr(c, fx, fy, fw, fh, 34); c.strokeStyle = INK; c.lineWidth = 6; c.stroke();
-      // balão de diálogo (digitando -> sol)
       const kb = eBack(prog(lt, tl(15.04), tl(15.5)));
       if (kb > 0) {
-        c.save(); c.translate(760, 560); c.scale(kb, kb);
-        rr(c, -170, -110, 340, 150, 40); c.fillStyle = OR; c.fill();
-        c.beginPath(); c.moveTo(60, 40); c.lineTo(110, 92); c.lineTo(120, 40); c.fill();
-        if (lt < tl(17.2)) { for (let i = 0; i < 3; i++) { c.fillStyle = `rgba(255,255,255,${.4 + .6 * (0.5 + 0.5 * Math.sin(lt * 9 - i))})`; c.beginPath(); c.arc(-60 + i * 60, -35, 18, 0, 7); c.fill(); } }
-        else { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -35, 32, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = 'round';
-          for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + lt; c.beginPath(); c.moveTo(Math.cos(a) * 44, -35 + Math.sin(a) * 44); c.lineTo(Math.cos(a) * 60, -35 + Math.sin(a) * 60); c.stroke(); } }
+        c.save(); c.translate(720, 500); c.scale(kb, kb);
+        rr(c, -230, -90, 460, 150, 40); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
+        c.fillStyle = '#fff'; c.beginPath(); c.moveTo(80, 58); c.lineTo(130, 110); c.lineTo(140, 58); c.fill();
+        c.drawImage(IMG.gemIcon, -205, -60, 90, 90);
+        if (lt < tl(17.2)) { for (let i = 0; i < 3; i++) { c.fillStyle = `rgba(255,90,10,${.3 + .7 * (0.5 + 0.5 * Math.sin(lt * 9 - i))})`; c.beginPath(); c.arc(-20 + i * 60, -15, 18, 0, 7); c.fill(); } }
+        else { c.font = fontC(800, 56); c.fillStyle = INK; c.textBaseline = 'middle'; c.fillText('PÔR DO SOL', -95, -12); }
         c.restore();
       }
-      text(c, lt, ['ELE ENTENDE O VÍDEO', 'QUE JÁ EXISTE.'], { y: 1320, size: 96, color: INK, t0: tl(15.04), stagger: 0.2, weight: 800 });
-      if (lt > tl(17.16)) { c.fillStyle = WHT; c.fillRect(0, 1300, W, 330); }
-      text(c, lt, ['E MUDA SÓ O QUE VOCÊ PEDIR,', 'COM SOM JUNTO.'], { y: 1320, size: 96, color: INK, t0: tl(17.16), stagger: tl(18.88) - tl(17.16), weight: 800, accent: { SOM: OR, JUNTO: OR } });
+      text(c, lt, ['ELE ENTENDE O VÍDEO', 'QUE JÁ EXISTE.'], { y: 1340, size: 96, color: INK, t0: tl(15.04), stagger: 0.2, weight: 800 });
+      if (lt > tl(17.16)) { c.fillStyle = WHT; c.fillRect(0, 1320, W, 330); }
+      text(c, lt, ['E MUDA SÓ O QUE VOCÊ PEDIR,', 'COM SOM JUNTO.'], { y: 1340, size: 96, color: INK, t0: tl(17.16), stagger: tl(18.88) - tl(17.16), weight: 800, accent: { SOM: OR, JUNTO: OR } });
     } },
-    // (4) ENSINO — 3 passos
-    { at: 20.09, bg: 'dark', scene: 4, draw(c, lt) {
-      chrome(c, '1', 540, 700, 680, 'orange', lt, { t0: 0, glow: 'rgba(255,90,10,.3)' });
-      text(c, lt, ['MANDA O VÍDEO E FALA A MUDANÇA,', 'EM UMA FRASE SÓ.'], { y: 1230, size: 100, color: '#fff', t0: 0.3, accent: { 'SÓ': OR } });
+    // (4) ENSINO — 3 passos com foto
+    { at: 20.09, bg: 'dark', draw(c, lt) {
+      numberShot(c, lt, { dark: true, img: 'p1', label: 'PASSO', num: '1', variant: 'orange' });
+      text(c, lt, ['MANDA O VÍDEO E FALA A MUDANÇA,', 'EM UMA FRASE SÓ.'], { y: 1360, size: 100, color: '#fff', t0: 0.3, accent: { 'SÓ': OR } });
     } },
-    { at: 24.04, bg: 'light', scene: 4, draw(c, lt) {
-      chrome(c, '2', 540, 700, 680, 'silver', lt, { t0: 0 });
-      text(c, lt, ['TRAVA O PERSONAGEM', 'COM DUAS FOTOS DE REFERÊNCIA,', 'PRA ELE NÃO TROCAR DE ROSTO NO MEIO.'], { y: 1200, size: 96, color: INK, t0: 0.3, stagger: 0.5, accent: { TRAVA: OR } });
+    { at: 24.04, bg: 'light', draw(c, lt) {
+      numberShot(c, lt, { dark: false, img: 'p2', label: 'PASSO', num: '2', variant: 'silver' });
+      text(c, lt, ['TRAVA O PERSONAGEM', 'COM DUAS FOTOS DE REFERÊNCIA,', 'PRA ELE NÃO TROCAR DE ROSTO NO MEIO.'], { y: 1340, size: 96, color: INK, t0: 0.3, stagger: 0.5, accent: { TRAVA: OR } });
     } },
-    { at: 29.12, bg: 'dark', scene: 4, draw(c, lt) {
-      chrome(c, '3', 540, 700, 680, 'orange', lt, { t0: 0, glow: 'rgba(255,90,10,.3)' });
-      text(c, lt, ['ESTENDE A CENA EM 3 A 10 SEGUNDOS,', 'SEM REGRAVAR NADA.'], { y: 1230, size: 100, color: '#fff', t0: 0.3, stagger: 1.6, accent: { NADA: OR } });
+    { at: 29.12, bg: 'dark', draw(c, lt) {
+      numberShot(c, lt, { dark: true, img: 'p3', label: 'PASSO', num: '3', variant: 'orange' });
+      text(c, lt, ['ESTENDE A CENA EM 3 A 10 SEGUNDOS,', 'SEM REGRAVAR NADA.'], { y: 1360, size: 100, color: '#fff', t0: 0.3, stagger: 1.6, accent: { NADA: OR } });
     } },
     // (5) VIRADA
-    { at: 33.53, bg: 'light', scene: 5, draw(c, lt) {
+    { at: 33.53, bg: 'light', draw(c, lt) {
       const tl = (s) => (s - 33.53) / 1.12;
-      text(c, lt, ['QUEM EDITA VÍDEO EM 2026', 'NÃO CORTA MAIS CLIPE.'], { y: 360, size: 96, color: INK, t0: 0.02, stagger: tl(35.44) - 0.02, weight: 800 });
-      text(c, lt, ['CONVERSA'], { y: 760, size: 230, color: INK, t0: tl(37.0) });
-      text(c, lt, ['COM O'], { y: 990, size: 150, color: OR, t0: tl(37.0) + 0.15 });
-      chrome(c, 'VÍDEO', 540, 1350, 330, 'silver', lt, { t0: tl(37.0) + 0.3 });
+      photo(c, IMG.conversa, lt, { z0: 1.12, z1: 1.0, dur: 4.3, h: 1150 });
+      fade(c, 0, 470, 'rgba(244,243,239,.97)', 'rgba(244,243,239,0)'); fade(c, 750, 1150, 'rgba(244,243,239,0)', 'rgba(244,243,239,1)');
+      text(c, lt, ['QUEM EDITA VÍDEO EM 2026', 'NÃO CORTA MAIS CLIPE.'], { y: 150, size: 96, color: INK, t0: 0.02, stagger: tl(35.44) - 0.02, weight: 800 });
+      text(c, lt, ['CONVERSA'], { y: 1060, size: 210, color: INK, t0: tl(37.0) });
+      text(c, lt, ['COM O'], { y: 1280, size: 120, color: OR, t0: tl(37.0) + 0.15 });
+      chrome(c, 'VÍDEO', 540, 1600, 300, 'silver', lt, { t0: tl(37.0) + 0.3, glow: 'rgba(0,0,0,.3)' });
     } },
     // (6) CTA
-    { at: 38.34, bg: 'dark', scene: 6, draw(c, lt) {
+    { at: 38.34, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 38.34) / 1.12;
-      text(c, lt, ['COMENTA'], { y: 330, size: 150, color: '#fff', t0: 0.02 });
-      chrome(c, 'OMNI', 540, 690, 300, 'orange', lt, { t0: 0.2, glow: 'rgba(255,90,10,.35)' });
+      c.save(); c.globalAlpha = .25; photo(c, IMG.conversa, lt, { z0: 1.2, z1: 1.3, dur: 3 }); c.restore();
+      text(c, lt, ['COMENTA'], { y: 300, size: 150, color: '#fff', t0: 0.02 });
+      chrome(c, 'OMNI', 540, 640, 280, 'orange', lt, { t0: 0.2, glow: 'rgba(255,90,10,.45)' });
       text(c, lt, ['QUE EU TE MANDO OS 7 PROMPTS', 'QUE ESTÃO CIRCULANDO.'], { y: 880, size: 80, color: '#fff', t0: tl(39.15), weight: 800, accent: { PROMPTS: OR } });
       label(c, lt, 'SEGUE O PERFIL', 540, 1120, { t0: tl(41.48), align: 'center', size: 52 });
       text(c, lt, ['SEGUNDA EU DESTRINCHO', 'UM BRIEFING REAL.'], { y: 1260, size: 84, color: '#fff', t0: tl(42.68), weight: 800, accent: { BRIEFING: OR } });
@@ -528,6 +532,7 @@ VIDEOS.omni = () => ({
    ====================================================================== */
 VIDEOS.fases = () => ({
   tempo: 1.12, lead: 0.3, duration: 41.3, use3D: true,
+  imgs: Object.fromEntries(['hook', 'calmo', 'caos', 'audio', 'f1', 'f2', 'f3', 'f4', 'f5', 'check'].map(n => [n, `img/fases/${n}.jpg`])),
   shots: [
     // (1) HOOK
     { at: -0.3, bg: 'dark', draw(c, lt) {
@@ -647,11 +652,12 @@ window.ready = (async () => {
   }
   while (!window.T3D) await new Promise(r => setTimeout(r, 20));
   await window.T3D.ready;
-  const imgs = ['hook', 'calmo', 'caos', 'audio', 'f1', 'f2', 'f3', 'f4', 'f5', 'check'];
-  (await Promise.all(imgs.map(n => loadImg(`img/fases/${n}.jpg`)))).forEach((im, i) => IMG[imgs[i]] = im);
   [LOGO.light, LOGO.dark] = await Promise.all(['marca/logo_marcos_basilio.png', 'marca/logo_marcos_basilio_escura.png'].map(loadImg));
   const id = new URLSearchParams(location.search).get('v') || 'cara';
-  VID = build(id); window.DURATION = VID.duration; window.VIDEO_INFO = { tempo: VID.tempo, lead: VID.lead, duration: VID.duration };
+  VID = build(id);
+  const ents = Object.entries(VID.imgs || {});
+  (await Promise.all(ents.map(([, u]) => loadImg(u)))).forEach((im, i) => IMG[ents[i][0]] = im);
+  window.DURATION = VID.duration; window.VIDEO_INFO = { tempo: VID.tempo, lead: VID.lead, duration: VID.duration };
   draw(0); return true;
 })();
 if (!/render/.test(location.hash)) window.ready.then(() => { const t0 = performance.now(); const loop = () => { draw(((performance.now() - t0) / 1000) % VID.duration); requestAnimationFrame(loop); }; loop(); });
