@@ -14,7 +14,7 @@ const id = process.argv[2] || 'fases';
 const stills = process.argv.includes('--stills');
 const NARR = { fases: 'narr_5_fases.mp3', omni: 'narr_omni.mp3', cara: 'narr_cara_de_ia.mp3' };
 const OUT = { fases: '5_fases.mp4', omni: 'adeus_veo_omni.mp4', cara: 'cara_de_ia.mp4' };
-const TYPES = { '.html': 'text/html', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+const TYPES = { '.html': 'text/html', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.js': 'text/javascript', '.jpg': 'image/jpeg' };
 
 (async () => {
   const server = http.createServer((req, res) => {

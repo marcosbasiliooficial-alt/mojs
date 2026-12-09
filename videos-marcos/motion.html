@@ -7,6 +7,8 @@
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="lib/text3d.js"></script>
 <script>
 /* ======================================================================
    Motion 9:16 — identidade Marcos Basílio
@@ -75,6 +77,7 @@ function chromeSprite(text, size, variant) {
 const SHINE = mk(2200, 1200);
 // desenha texto cromado centrado em (x, y); anima entrada e faixa de brilho
 function chrome(c, text, x, y, size, variant, lt, o = {}) {
+  if (VID && VID.use3D && window.T3D) return window.T3D.draw(c, text, x, y, size, variant, lt, o);
   const sp = chromeSprite(text, size, variant);
   const t0 = o.t0 || 0;
   const k = o.noIntro ? 1 : eOutExpo(prog(lt, t0, t0 + 0.45));
@@ -193,6 +196,18 @@ function glitch(c, seed, amt) {
   c.fillStyle = `rgba(255,90,10,${.8 * amt})`; c.fillRect(0, rnd(seed) * H, W, 5);
 }
 
+/* ---------- fotos ---------- */
+const IMG = {};
+function photo(c, img, lt, o = {}) { // Ken Burns, cobre a área (0..h)
+  if (!img) return;
+  const h = o.h ?? H, z = lerp(o.z0 ?? 1.1, o.z1 ?? 1.0, eInOut(clamp(lt / (o.dur ?? 4))));
+  const iw = W * z, ih = iw * img.height / img.width;
+  c.save(); c.beginPath(); c.rect(0, 0, W, h); c.clip();
+  c.drawImage(img, 540 - iw / 2, h / 2 - ih / 2 - (H - h) / 2 * (o.focus ?? 0.6), iw, ih); c.restore();
+}
+function veil(c, col) { c.fillStyle = col; c.fillRect(0, 0, W, H); }
+function fade(c, y0, y1, a, b) { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, y0, W, y1 - y0); if (b.endsWith(',1)') || b.endsWith('.95)')) { c.fillStyle = b; c.fillRect(0, y1, W, H - y1); } }
+
 /* ---------- logo ---------- */
 const LOGO = {};
 function logo(c, lt, dark, t0 = 0) {
@@ -254,7 +269,6 @@ function draw(t) {
   bg(ctx, s.bg, t);
   s.draw(ctx, lt, s, t);
   ctx.restore();
-  if (s.scene) hudIndex(ctx, s.scene, 6, dark, lt);
   grain(ctx, t, dark);
   if (lt < 0.13 && i > 0) glitch(ctx, i * 17 + Math.floor(lt * 60), 1 - lt / 0.13);
   if (t > V.duration - 0.35) { ctx.fillStyle = `rgba(0,0,0,${prog(t, V.duration - 0.35, V.duration)})`; ctx.fillRect(0, 0, W, H); }
@@ -513,56 +527,51 @@ VIDEOS.omni = () => ({
    VÍDEO 3 — "AS 5 FASES DE SER DESIGNER EM DEZEMBRO"
    ====================================================================== */
 VIDEOS.fases = () => ({
-  tempo: 1.12, lead: 0.3, duration: 41.3,
+  tempo: 1.12, lead: 0.3, duration: 41.3, use3D: true,
   shots: [
-    { at: -0.3, bg: 'dark', scene: 1, draw(c, lt) {
-      const tl = (s) => (s + 0.3 * 1.12) / 1.12 - 0.3 + 0.3; // narração começa 0.3s após o corte
-      text(c, lt, ['DEZEMBRO DO DESIGNER'], { y: 380, size: 96, color: 'rgba(255,255,255,.8)', t0: 0.05, weight: 800, track: 4 });
-      chrome(c, '5', 540, 820, 600, 'orange', lt, { t0: 0.95, glow: 'rgba(255,90,10,.35)' });
-      chrome(c, 'FASES', 540, 1250, 320, 'silver', lt, { t0: 1.2 });
-      label(c, lt, 'VOCÊ TÁ EM QUAL?', 540, 1500, { t0: 0.3 + 2.72 / 1.12, align: 'center', size: 64 });
+    // (1) HOOK
+    { at: -0.3, bg: 'dark', draw(c, lt) {
+      photo(c, IMG.hook, lt, { z0: 1.18, z1: 1.04, dur: 3.6 }); veil(c, 'rgba(8,8,10,.55)');
+      fade(c, 0, 520, 'rgba(10,10,12,.85)', 'rgba(10,10,12,0)'); fade(c, 1100, 1920, 'rgba(10,10,12,0)', 'rgba(10,10,12,.95)');
+      text(c, lt, ['DEZEMBRO DO DESIGNER'], { y: 300, size: 96, color: '#fff', t0: 0.05, weight: 800, track: 4 });
+      chrome(c, '5', 540, 800, 600, 'orange', lt, { t0: 0.7, glow: 'rgba(255,90,10,.45)' });
+      chrome(c, 'FASES', 540, 1340, 270, 'silver', lt, { t0: 1.0 });
+      label(c, lt, 'VOCÊ TÁ EM QUAL?', 540, 1560, { t0: 0.3 + 2.72 / 1.12, align: 'center', size: 64 });
     } },
-    // (2) DOR — mesa calma vira caos; áudio "pra ontem"
-    { at: 3.52, bg: 'light', scene: 2, draw(c, lt) {
-      const tl = (s) => (s - 3.52) / 1.12;
-      const chaos = prog(lt, tl(7.6), tl(8.2));
-      const shake = chaos * Math.sin(lt * 60) * 6;
-      c.save(); c.translate(shake, 0);
-      // vitrine
-      rr(c, 120, 520, 840, 560, 24); c.fillStyle = '#e9e6df'; c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
-      c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.moveTo(200, 540); c.lineTo(330, 540); c.lineTo(200, 760); c.fill();
-      [[260, 900, 140, OR], [460, 860, 180, INK], [700, 920, 120, '#c9c4b8']].forEach(([x, y, s, col]) => { c.fillStyle = col; rr(c, x, y, s, 1060 - y, 10); c.fill(); });
-      c.fillStyle = OR; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 22 : 50; c.lineTo(840 + Math.cos(a) * r, 640 + Math.sin(a) * r); } c.fill();
-      // mesa + café
-      c.fillStyle = INK; c.fillRect(60, 1250, 960, 16);
-      c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 6; rr(c, 660, 1130, 120, 120, 16); c.fill(); c.stroke();
-      c.beginPath(); c.arc(790, 1185, 30, -1.2, 1.2); c.stroke();
-      c.strokeStyle = `rgba(17,17,20,${.5 * (1 - chaos)})`; c.lineWidth = 5;
-      for (let i = 0; i < 3; i++) { c.beginPath(); const sx = 690 + i * 30; for (let y = 0; y < 80; y += 8) c.lineTo(sx + Math.sin(y * .1 + lt * 3 + i) * 8, 1110 - y); c.stroke(); }
-      c.fillStyle = INK; rr(c, 220, 1150, 320, 100, 12); c.fill(); c.fillRect(180, 1240, 400, 12);
-      c.restore();
-      if (chaos < 1) text(c, lt, ['COMEÇA CALMO.'], { y: 250, size: 170, color: INK, t0: 0.15 });
-      // notificações
-      for (let i = 0; i < 6; i++) {
-        const t0 = tl(7.6) + i * 0.13;
-        if (lt < t0) continue;
-        notif(c, 90 + (rnd(i) - .5) * 40, 200 + i * 96, 900, eOutExpo(prog(lt, t0, t0 + .3)), i, false);
-      }
-      // áudio chegando: "pra ontem"
-      const ka = eBack(prog(lt, tl(8.7), tl(9.1)));
+    // (2) DOR — começa calmo
+    { at: 3.52, bg: 'light', draw(c, lt) {
+      photo(c, IMG.calmo, lt, { z0: 1.0, z1: 1.1, dur: 4 });
+      fade(c, 0, 640, 'rgba(244,243,239,.97)', 'rgba(244,243,239,0)');
+      text(c, lt, ['COMEÇA CALMO.'], { y: 190, size: 170, color: INK, t0: 0.15 });
+    } },
+    // caos: notificações
+    { at: 7.6, bg: 'dark', draw(c, lt) {
+      c.save(); c.translate(Math.sin(lt * 55) * 7, Math.cos(lt * 47) * 4);
+      photo(c, IMG.caos, lt, { z0: 1.05, z1: 1.2, dur: 1.2 }); c.restore();
+      veil(c, 'rgba(10,10,12,.25)');
+      for (let i = 0; i < 6; i++) { const t0 = i * 0.11; if (lt < t0) continue; notif(c, 90 + (rnd(i) - .5) * 40, 180 + i * 130, 900, eOutExpo(prog(lt, t0, t0 + .25)), i, true); }
+    } },
+    // áudio "pra ontem"
+    { at: 8.7, bg: 'dark', draw(c, lt) {
+      const tl = (s) => (s - 8.7) / 1.12;
+      photo(c, IMG.audio, lt, { z0: 1.0, z1: 1.14, dur: 2.6 });
+      fade(c, 1150, 1920, 'rgba(10,10,12,0)', 'rgba(10,10,12,.95)');
+      const ka = eBack(prog(lt, 0.05, 0.4));
       if (ka > 0) {
-        c.save(); c.translate(540, 1500); c.scale(ka, ka);
-        rr(c, -440, -100, 880, 200, 100); c.fillStyle = INK; c.fill();
+        const pr = prog(lt, tl(8.8), tl(11.4));
+        c.save(); c.translate(540, 1420); c.scale(ka, ka);
+        rr(c, -440, -100, 880, 200, 100); c.fillStyle = INK; c.fill(); c.strokeStyle = 'rgba(255,255,255,.15)'; c.lineWidth = 3; c.stroke();
         c.fillStyle = OR; c.beginPath(); c.arc(-340, 0, 62, 0, 7); c.fill();
         c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-358, -28); c.lineTo(-312, 0); c.lineTo(-358, 28); c.fill();
-        for (let i = 0; i < 26; i++) { const h = 16 + Math.abs(Math.sin(i * 1.7 + lt * 8)) * 70 * (i < 26 * prog(lt, tl(8.8), tl(11.4)) ? 1 : .35); c.fillStyle = i < 26 * prog(lt, tl(8.8), tl(11.4)) ? OR : 'rgba(255,255,255,.5)'; rr(c, -250 + i * 24, -h / 2, 12, h, 6); c.fill(); }
+        for (let i = 0; i < 26; i++) { const on = i < 26 * pr; const h = 16 + Math.abs(Math.sin(i * 1.7 + lt * 8)) * 70 * (on ? 1 : .35); c.fillStyle = on ? OR : 'rgba(255,255,255,.5)'; rr(c, -250 + i * 24, -h / 2, 12, h, 6); c.fill(); }
         c.restore();
-        text(c, lt, ['"PRA ONTEM"'], { y: 1640, size: 150, color: OR, t0: tl(10.75) });
       }
+      text(c, lt, ['"PRA ONTEM"'], { y: 1580, size: 170, color: OR, t0: tl(10.75) });
     } },
     // (3) POR QUÊ
-    { at: 11.48, bg: 'dark', scene: 3, draw(c, lt) {
+    { at: 11.48, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 11.48) / 1.12;
+      c.save(); c.globalAlpha = .22; photo(c, IMG.f2, lt, { z0: 1.1, z1: 1.2, dur: 6 }); c.restore();
       text(c, lt, ['NÃO É FALTA', 'DE FERRAMENTA.'], { y: 260, size: 150, color: '#fff', t0: 0.05 });
       ['SEM PÚBLICO', 'SEM PRAZO REAL', 'SEM O QUE VENDER'].forEach((l, i) => {
         const t0 = tl([14.0, 14.64, 15.68][i]);
@@ -579,36 +588,42 @@ VIDEOS.fases = () => ({
       });
       text(c, lt, ['E A ARTE PAGA O PREÇO.'], { y: 1420, size: 120, color: OR, t0: tl(16.7) });
     } },
-    // (4) ENSINO — as 5 fases
-    ...[[18.35, 'ANIMADO.', 'dark', 'orange'], [20.14, 'SOBRECARREGADO.', 'light', 'silver'], [22.16, 'O CLIENTE MUDA TUDO NA VÉSPERA.', 'dark', 'orange'], [24.96, 'A ARTE VAI PRO AR E NÃO VENDE.', 'light', 'silver']]
-      .map(([at, txt, b, v], i) => ({ at, bg: b, scene: 4, draw(c, lt) {
-        label(c, lt, 'FASE', 540, 330, { t0: 0, align: 'center', size: 56, bg: b === 'dark' ? OR : INK });
-        chrome(c, String(i + 1), 540, 800, 680, v, lt, { t0: 0.05, glow: b === 'dark' ? 'rgba(255,90,10,.3)' : null });
-        const words = txt.split(' '), lines = txt.length > 18 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [txt];
-        text(c, lt, lines, { y: 1300, size: lines.length > 1 ? 120 : 160, color: b === 'dark' ? '#fff' : INK, t0: 0.3 });
+    // (4) ENSINO — as 5 fases, cada uma com foto
+    ...[[18.35, ['ANIMADO.'], 'dark', 'orange', 'f1'], [20.14, ['SOBRECARREGADO.'], 'light', 'silver', 'f2'], [22.16, ['O CLIENTE MUDA', 'TUDO NA VÉSPERA.'], 'dark', 'orange', 'f3'], [24.96, ['A ARTE VAI PRO AR', 'E NÃO VENDE.'], 'light', 'silver', 'f4']]
+      .map(([at, lines, b, v, im], i) => ({ at, bg: b, draw(c, lt) {
+        const dark = b === 'dark', base = dark ? '10,10,12' : '244,243,239';
+        photo(c, IMG[im], lt, { z0: 1.12, z1: 1.0, dur: 2.6, h: 1300 });
+        fade(c, 760, 1300, `rgba(${base},0)`, `rgba(${base},1)`);
+        label(c, lt, 'FASE', 90, 140, { t0: 0, size: 56, bg: dark ? OR : INK });
+        chrome(c, String(i + 1), 540, 1080, 560, v, lt, { t0: 0.05, glow: dark ? 'rgba(255,90,10,.4)' : 'rgba(0,0,0,.35)' });
+        text(c, lt, lines, { y: 1420, size: lines.length > 1 ? 130 : 150, color: dark ? '#fff' : INK, t0: 0.3 });
       } })),
-    { at: 27.84, bg: 'dark', scene: 4, draw(c, lt) {
+    { at: 27.84, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 27.84) / 1.12;
-      label(c, lt, 'FASE', 540, 250, { t0: 0, align: 'center', size: 56 });
-      chrome(c, '5', 540, 650, 600, 'orange', lt, { t0: 0.05, glow: 'rgba(255,90,10,.35)' });
-      text(c, lt, ['VOCÊ APRENDE A TRAVAR O BRIEFING', 'ANTES DE ABRIR A IA.'], { y: 1050, size: 92, color: '#fff', t0: 0.3, stagger: 1.2, accent: { BRIEFING: OR } });
-      text(c, lt, ['PÚBLICO, OFERTA E PRAZO,'], { y: 1330, size: 120, color: '#fff', t0: tl(31.66), accent: { 'PÚBLICO': OR, OFERTA: OR, PRAZO: OR } });
-      text(c, lt, ['NESSA ORDEM.'], { y: 1500, size: 110, color: 'rgba(255,255,255,.85)', t0: tl(33.44), weight: 800 });
+      photo(c, IMG.f5, lt, { z0: 1.1, z1: 1.0, dur: 6, h: 1000 });
+      fade(c, 500, 1000, 'rgba(10,10,12,0)', 'rgba(10,10,12,1)');
+      label(c, lt, 'FASE', 90, 140, { t0: 0, size: 56 });
+      chrome(c, '5', 540, 830, 460, 'orange', lt, { t0: 0.05, glow: 'rgba(255,90,10,.45)' });
+      text(c, lt, ['VOCÊ APRENDE A TRAVAR O BRIEFING', 'ANTES DE ABRIR A IA.'], { y: 1140, size: 92, color: '#fff', t0: 0.3, stagger: 1.2, accent: { BRIEFING: OR } });
+      text(c, lt, ['PÚBLICO, OFERTA E PRAZO,'], { y: 1400, size: 120, color: '#fff', t0: tl(31.66), accent: { 'PÚBLICO': OR, OFERTA: OR, PRAZO: OR } });
+      text(c, lt, ['NESSA ORDEM.'], { y: 1560, size: 110, color: 'rgba(255,255,255,.85)', t0: tl(33.44), weight: 800 });
     } },
     // (5) VIRADA
-    { at: 34.42, bg: 'light', scene: 5, draw(c, lt) {
+    { at: 34.42, bg: 'light', draw(c, lt) {
       const tl = (s) => (s - 34.42) / 1.12;
+      photo(c, IMG.check, lt, { z0: 1.0, z1: 1.12, dur: 4.3 }); veil(c, 'rgba(244,243,239,.80)');
       text(c, lt, ['QUEM SOBREVIVE A DEZEMBRO', 'NÃO É O MAIS RÁPIDO.'], { y: 330, size: 96, color: INK, t0: 0.02, stagger: tl(35.68), weight: 800 });
       text(c, lt, ['TRAVA O'], { y: 720, size: 220, color: INK, t0: tl(36.86) });
-      chrome(c, 'BRIEFING', 540, 1110, 280, 'orange', lt, { t0: tl(37.2), glow: 'rgba(255,90,10,.25)' });
-      text(c, lt, ['PRIMEIRO'], { y: 1270, size: 220, color: INK, t0: tl(38.0) });
+      chrome(c, 'BRIEFING', 540, 1110, 185, 'orange', lt, { t0: tl(37.0), glow: 'rgba(0,0,0,.3)' });
+      text(c, lt, ['PRIMEIRO'], { y: 1290, size: 220, color: INK, t0: tl(38.0) });
     } },
     // (6) CTA
-    { at: 38.74, bg: 'dark', scene: 6, draw(c, lt) {
+    { at: 38.74, bg: 'dark', draw(c, lt) {
       const tl = (s) => (s - 38.74) / 1.12;
+      c.save(); c.globalAlpha = .28; photo(c, IMG.hook, lt, { z0: 1.2, z1: 1.3, dur: 3 }); c.restore();
       text(c, lt, ['COMENTA A SUA FASE,'], { y: 330, size: 130, color: '#fff', t0: 0.02 });
       text(c, lt, ['DE'], { y: 560, size: 120, color: 'rgba(255,255,255,.8)', t0: tl(39.76) });
-      chrome(c, '1 A 5', 540, 860, 330, 'orange', lt, { t0: tl(39.84), glow: 'rgba(255,90,10,.35)' });
+      chrome(c, '1 A 5', 540, 860, 300, 'orange', lt, { t0: tl(39.76), glow: 'rgba(255,90,10,.45)' });
       text(c, lt, ['SEGUNDA EU DESTRINCHO', 'UM BRIEFING REAL.'], { y: 1100, size: 92, color: '#fff', t0: tl(40.72), weight: 800, accent: { BRIEFING: OR } });
       logo(c, lt, true, 0.3);
     } },
@@ -630,6 +645,10 @@ window.ready = (async () => {
     for (let i = 0; i < id.data.length; i += 4) { const v = rnd(i * .37 + f * 991) * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
     x.putImageData(id, 0, 0); GRAIN.push(k);
   }
+  while (!window.T3D) await new Promise(r => setTimeout(r, 20));
+  await window.T3D.ready;
+  const imgs = ['hook', 'calmo', 'caos', 'audio', 'f1', 'f2', 'f3', 'f4', 'f5', 'check'];
+  (await Promise.all(imgs.map(n => loadImg(`img/fases/${n}.jpg`)))).forEach((im, i) => IMG[imgs[i]] = im);
   [LOGO.light, LOGO.dark] = await Promise.all(['marca/logo_marcos_basilio.png', 'marca/logo_marcos_basilio_escura.png'].map(loadImg));
   const id = new URLSearchParams(location.search).get('v') || 'cara';
   VID = build(id); window.DURATION = VID.duration; window.VIDEO_INFO = { tempo: VID.tempo, lead: VID.lead, duration: VID.duration };
