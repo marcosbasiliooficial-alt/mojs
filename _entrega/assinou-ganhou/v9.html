@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assinou Ganhou</title>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+:root{--lime:#D7E844;--ink:#0B0C0E;--ink2:#15171A;--white:#F7F7F2;--gray:#A9ADB3;--gold:#F2C94C}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:P,sans-serif;color:var(--white)}
+.L{position:absolute;inset:0}
+.a{position:absolute;will-change:transform,opacity}
+.c{left:0;width:1080px;text-align:center}
+img{display:block}
+.noise{position:absolute;inset:0;pointer-events:none;opacity:.06;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 73% 61%,#fff 0 1px,transparent 1px 4px)}
+.kick{font-weight:600;font-size:36px;letter-spacing:12px;text-transform:uppercase;color:var(--lime)}
+.h1{font-weight:800;font-size:104px;line-height:1;letter-spacing:-2px}
+.l{color:var(--lime)}
+.rays{position:absolute;width:2400px;height:2400px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(215,232,68,.16) 0 7deg,rgba(215,232,68,0) 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 25%,transparent 62%);mask:radial-gradient(circle,#000 0,#000 25%,transparent 62%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(215,232,68,.35),rgba(215,232,68,0) 62%)}
+/* S1 */
+.big1{font-weight:800;font-size:168px;line-height:1;letter-spacing:-6px;color:var(--white)}
+.stamp{display:inline-block;white-space:nowrap;background:var(--lime);color:var(--ink);font-weight:800;font-size:170px;line-height:1;letter-spacing:-6px;padding:18px 46px 30px;border-radius:26px;box-shadow:0 30px 80px rgba(215,232,68,.35)}
+/* S2 */
+.panel{position:absolute;top:150px;width:354px;height:1240px;overflow:hidden}
+.panel .in{position:absolute;inset:-40px}
+.panel img{width:100%;height:100%;object-fit:cover}
+.strip{position:absolute;top:110px;width:9px;height:1320px;background:var(--lime)}
+.fadeB{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(180deg,rgba(11,12,14,0),var(--ink) 55%)}
+/* S3 */
+.step{position:absolute;left:100px;width:880px;height:200px;display:flex;align-items:center;gap:44px}
+.num{width:170px;height:170px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:104px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 12px rgba(215,232,68,.15)}
+.step b{display:block;font-weight:800;font-size:62px;line-height:1.05}
+.step span{display:block;font-size:36px;color:var(--gray);margin-top:6px}
+#line3{position:absolute;left:181px;top:700px;width:8px;height:620px;background:linear-gradient(var(--lime),rgba(215,232,68,.2));transform-origin:50% 0}
+/* S2b oferta */
+#s2b .k{display:inline-block;background:var(--ink);color:var(--lime);font-weight:800;font-size:44px;letter-spacing:10px;padding:16px 40px;border-radius:60px}
+.corte{font-weight:800;font-size:250px;line-height:.9;letter-spacing:-10px;color:var(--ink)}
+.qvq{font-weight:800;font-size:76px;line-height:1;letter-spacing:-1px;color:var(--ink)}
+.price{display:inline-flex;align-items:flex-start;color:var(--ink);font-weight:800;line-height:.82;letter-spacing:-12px}
+.price .rs{font-size:96px;letter-spacing:-2px;margin:40px 14px 0 0}
+.price .int{font-size:330px}
+.price .dec{font-size:150px;letter-spacing:-4px;margin-top:22px}
+.dash{position:absolute;border-radius:50%;border:6px dashed rgba(11,12,14,.35)}
+.gift{display:inline-block;background:var(--ink);color:var(--white);font-weight:600;font-size:42px;padding:22px 44px;border-radius:24px}
+.gift b{color:var(--lime);font-weight:800}
+/* S5 chat */
+#chat{position:absolute;left:110px;top:400px;width:860px;height:1200px;border-radius:52px;background:#101317;overflow:hidden;
+  box-shadow:0 0 0 3px #262a2f,0 40px 120px rgba(0,0,0,.6),0 0 90px rgba(215,232,68,.18)}
+.chd{height:150px;background:var(--ink2);display:flex;align-items:center;gap:26px;padding:0 40px;border-bottom:2px solid #22262b}
+.chd img{width:92px;height:92px}
+.chd b{display:block;font-weight:800;font-size:42px}
+.chd span{display:block;font-size:28px;color:var(--lime)}
+.bub{position:absolute;max-width:640px;font-size:44px;line-height:1.25;padding:26px 34px;border-radius:34px}
+.me{right:40px;background:var(--lime);color:var(--ink);font-weight:600;border-bottom-right-radius:8px}
+.them{left:40px;background:#fff;color:var(--ink);border-bottom-left-radius:8px}
+.them b{font-weight:800}
+.tick{font-size:26px;font-weight:600;color:#3b6b17;margin-left:14px}
+.dots{position:absolute;left:40px;top:640px;background:#fff;border-radius:34px;border-bottom-left-radius:8px;padding:30px 36px;display:flex;gap:14px}
+.dots i{width:20px;height:20px;border-radius:50%;background:#888;display:block}
+.inbar{position:absolute;left:30px;right:30px;bottom:30px;height:110px;display:flex;align-items:center;gap:20px}
+.inbox{flex:1;height:110px;border-radius:55px;background:#1d2126;display:flex;align-items:center;padding:0 40px;font-size:40px;color:var(--white)}
+.inbox .ph{color:#6b7178}
+.send{width:110px;height:110px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.send svg{width:56px;height:56px}
+.caret{display:inline-block;width:3px;height:44px;background:var(--lime);margin-left:4px;vertical-align:middle}
+/* S6 */
+#s6{background:var(--lime)}
+.row{position:absolute;left:150px;width:780px;height:128px;display:flex;border-radius:16px;overflow:hidden}
+.row .k{width:132px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.row .k svg{width:76px;height:76px}
+.row .v{flex:1;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.row .v b{font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+.row .v span{font-size:36px;line-height:1.15}
+.tel{font-size:76px!important;letter-spacing:-1px}
+.stampInk{display:inline-block;white-space:nowrap;background:var(--ink);color:var(--lime);font-weight:800;font-size:86px;line-height:1;letter-spacing:-3px;padding:22px 48px 30px;border-radius:24px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1: impacto -->
+  <div class="L" id="s1">
+    <div class="rays a" id="rays1" style="left:-660px;top:-300px"></div>
+    <div class="a c" id="m1" style="top:250px"><img src="assets/mono.png" style="width:190px;margin:0 auto"></div>
+    <div class="a c kick" id="k1" style="top:510px">Campanha de fim de ano</div>
+    <div class="a c big1" id="a1" style="top:620px">ASSINOU,</div>
+    <div class="a c" id="a2" style="top:820px"><span class="stamp">GANHOU!</span></div>
+    <div class="a c" id="a3" style="top:1170px;font-size:50px;font-weight:600">na <span class="l">Vicentt Barbearia</span></div>
+  </div>
+
+  <!-- S2: fotos -->
+  <div class="L" id="s2">
+    <div class="glow" style="left:-200px;top:100px;width:1480px;height:1480px"></div>
+    <div class="a" id="p1" style="left:70px;top:150px;width:940px;height:1180px;border-radius:44px;overflow:hidden;border:8px solid var(--lime);box-shadow:0 40px 120px rgba(0,0,0,.6)">
+      <img id="i3" src="assets/ph3.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%">
+      <img id="i4" src="assets/ph4.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0">
+      <img id="i5" src="assets/ph5.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0">
+      <img id="i6" src="assets/ph6.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:45% 40%;opacity:0"></div>
+    <div class="a" id="tagp" style="left:110px;top:1210px;background:var(--lime);color:var(--ink);font-weight:800;font-size:34px;letter-spacing:4px;padding:14px 26px;border-radius:14px">NA RÉGUA PRAS FESTAS</div>
+    <div class="a c h1" id="t21" style="top:1400px;font-size:92px">Fim de ano pede</div>
+    <div class="a c h1" id="t22" style="top:1505px;font-size:124px"><span class="l">visual na régua.</span></div>
+    <div class="a c" id="t23" style="top:1675px;font-size:36px;letter-spacing:6px;color:var(--gray)">FESTAS · CONFRATERNIZAÇÕES · RÉVEILLON</div>
+  </div>
+
+  <!-- S2b: oferta -->
+  <div class="L" id="s2b" style="z-index:5">
+    <div class="a" id="lime2b" style="left:-760px;top:-340px;width:2600px;height:2600px;border-radius:50%;background:var(--lime)"></div>
+    <div class="dash a" id="dash" style="left:180px;top:720px;width:720px;height:720px"></div>
+    <div class="a c" id="o1" style="top:250px"><span class="k">ASSINATURA MENSAL</span></div>
+    <div class="a c corte" id="o2" style="top:400px">CORTE</div>
+    <div class="a c qvq" id="o3" style="top:650px">QUANTAS VEZES QUISER</div>
+    <div class="a c" id="o4" style="top:790px;font-size:64px;font-weight:600;color:var(--ink)">por apenas</div>
+    <div class="a c" id="o5" style="top:900px"><span class="price"><span class="rs">R$</span><span class="int">79</span><span class="dec">,90</span></span></div>
+    <div class="a c" id="o5m" style="top:1215px"><span style="display:inline-block;background:var(--ink);color:var(--lime);font-weight:800;font-size:64px;letter-spacing:2px;padding:6px 34px 12px;border-radius:18px">POR MÊS</span></div>
+    <div class="a c" id="o6" style="top:1365px"><span class="gift">+ <b>sabonete íntimo masculino</b> de presente</span></div>
+    <div class="a c" id="o7" style="top:1560px"><img src="assets/mono.png" style="width:170px;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.25))"></div>
+  </div>
+
+  <!-- S3: como funciona -->
+  <div class="L" id="s3">
+    <div class="glow" style="left:-300px;top:300px;width:1300px;height:1300px"></div>
+    <div class="a c kick" id="k3" style="top:250px">Como funciona</div>
+    <div class="a c h1" id="t31" style="top:320px;font-size:112px">É simples <span class="l">assim:</span></div>
+    <div class="a" id="line3"></div>
+    <div class="step a" id="q1" style="top:600px"><div class="num">1</div><div><b>Assine o plano</b><span>corte à vontade por R$ 79,90/mês</span></div></div>
+    <div class="step a" id="q2" style="top:900px"><div class="num">2</div><div><b>Ganhe seu presente</b><span>um sabonete íntimo masculino</span></div></div>
+    <div class="step a" id="q3" style="top:1200px"><div class="num">3</div><div><b>Fique na régua</b><span>o ano inteiro, sem se preocupar</span></div></div>
+  </div>
+
+  <!-- S4: presente -->
+  <div class="L" id="s4">
+    <div class="rays a" id="rays4" style="left:-660px;top:-460px"></div>
+    <div class="glow a" id="glow4" style="left:90px;top:290px;width:900px;height:900px"></div>
+    <div style="position:absolute;left:380px;top:180px;width:320px;height:520px;overflow:hidden">
+      <div class="a" id="bottle" style="left:60px;top:40px;width:200px;height:480px">
+        <svg viewBox="0 0 200 480" width="200" height="480">
+          <rect x="88" y="0" width="58" height="22" rx="6" fill="#F7F7F2"/>
+          <rect x="62" y="18" width="40" height="16" rx="4" fill="#F7F7F2"/>
+          <rect x="80" y="30" width="40" height="60" rx="6" fill="#2a2e33"/>
+          <rect x="70" y="84" width="60" height="26" rx="8" fill="#F7F7F2"/>
+          <rect x="14" y="104" width="172" height="372" rx="44" fill="#16191d" stroke="#D7E844" stroke-width="6"/>
+          <rect x="34" y="190" width="132" height="200" rx="16" fill="#D7E844"/>
+          <text x="100" y="262" text-anchor="middle" font-family="P" font-weight="800" font-size="46" fill="#0B0C0E">VB</text>
+          <text x="100" y="304" text-anchor="middle" font-family="P" font-weight="600" font-size="17" fill="#0B0C0E">SABONETE</text>
+          <text x="100" y="326" text-anchor="middle" font-family="P" font-weight="600" font-size="17" fill="#0B0C0E">ÍNTIMO</text>
+          <text x="100" y="348" text-anchor="middle" font-family="P" font-weight="600" font-size="17" fill="#0B0C0E">MASCULINO</text>
+          <rect x="30" y="120" width="14" height="330" rx="7" fill="#fff" opacity=".12"/>
+        </svg>
+      </div>
+    </div>
+    <div class="a" id="box" style="left:310px;top:560px;width:460px;height:470px">
+      <svg viewBox="0 0 460 470" width="460" height="470">
+        <rect x="20" y="130" width="420" height="330" rx="22" fill="#D7E844"/>
+        <rect x="20" y="130" width="420" height="40" fill="#000" opacity=".12"/>
+        <rect x="200" y="130" width="60" height="330" fill="#0B0C0E"/>
+      </svg>
+    </div>
+    <div class="a" id="lid" style="left:285px;top:520px;width:510px;height:240px">
+      <svg viewBox="0 0 510 240" width="510" height="240">
+        <path d="M255 120 C210 30 105 20 128 92 C140 128 220 124 255 120Z" fill="#D7E844" stroke="#0B0C0E" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M255 120 C300 30 405 20 382 92 C370 128 290 124 255 120Z" fill="#D7E844" stroke="#0B0C0E" stroke-width="12" stroke-linejoin="round"/><circle cx="255" cy="116" r="22" fill="#0B0C0E"/>
+        <rect x="0" y="120" width="510" height="110" rx="20" fill="#D7E844"/>
+        <rect x="0" y="200" width="510" height="30" fill="#000" opacity=".15"/>
+        <rect x="225" y="120" width="60" height="110" fill="#0B0C0E"/>
+      </svg>
+    </div>
+    <div class="a c kick" id="k4" style="top:1140px">Seu presente</div>
+    <div class="a c h1" id="t41" style="top:1205px;font-size:112px">Sabonete íntimo</div>
+    <div class="a c" id="t42" style="top:1335px"><span class="stamp" style="font-size:118px;padding:10px 38px 22px">masculino</span></div>
+    <div class="a c" id="t43" style="top:1580px;font-size:44px;font-weight:600;line-height:1.3">Porque o homem tem que se<br><span class="l">cuidar por completo.</span></div>
+  </div>
+
+  <!-- S5: WhatsApp -->
+  <div class="L" id="s5">
+    <div class="glow" style="left:-200px;top:500px;width:1480px;height:1480px"></div>
+    <div class="a c" id="t51" style="top:120px;font-size:58px;font-weight:600">Chama no WhatsApp</div>
+    <div class="a c h1" id="t52" style="top:195px;font-size:124px"><span class="l">e assine já!</span></div>
+    <div class="a" id="chatWrap" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="chat">
+        <div class="chd"><img src="assets/mono.png"><div><b>Vicentt Barbearia</b><span>online</span></div></div>
+        <div class="bub me a" id="b1" style="top:220px">Quero assinar o plano! <span class="tick">✓✓</span></div>
+        <div class="dots a" id="dots"><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
+        <div class="bub them a" id="b2" style="top:420px"><b>Assinou, ganhou!</b><br>Seu sabonete íntimo masculino te espera aqui na barbearia.</div>
+        <div class="inbar"><div class="inbox" id="inbox"><span class="ph">Mensagem</span></div>
+          <div class="send" id="send"><svg viewBox="0 0 24 24" fill="#0B0C0E"><path d="M3 20.5 21.5 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="L" id="wipeHost"></div>
+
+  <!-- S6: contato -->
+  <div class="L" id="s6">
+    <div class="noise" style="opacity:.08"></div>
+    <div class="a" id="w6" style="left:290px;top:150px;width:500px"><img src="assets/wordmark.png" style="width:500px;filter:brightness(0)"></div>
+    <div class="a c" id="g6" style="top:500px"><span class="stampInk">ASSINOU, GANHOU!</span></div>
+    <div class="row a" id="r1" style="top:760px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3 2.5 6.3 6 6.8l1.2-1.4-2-1-.8.8c-1-.4-2.2-1.6-2.6-2.6l.8-.8-1-2z"/></svg></div>
+      <div class="v"><span class="tel">62 99370-6226</span></div>
+    </div>
+    <div class="row a" id="r2" style="top:906px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div class="v"><b>Unidade 1 - Pq. Amazônia</b><span>Posto MA/T15</span></div>
+    </div>
+    <div class="row a" id="r3" style="top:1052px">
+      <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div class="v"><b>Unidade 2 - Pq. Amazônia</b><span>Posto RB/Cemaco</span></div>
+    </div>
+    <div class="a c" id="ig" style="top:1250px">
+      <span style="display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:var(--lime);border-radius:60px;padding:20px 44px;font-weight:600;font-size:50px">
+        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#D7E844" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#D7E844"/></svg>
+        @vicenttbarbearia</span></div>
+    <div class="a c" id="cp" style="top:1370px;color:var(--ink)"><div style="font-size:46px;font-weight:800;letter-spacing:-1px">Corte quantas vezes quiser</div><div id="cpPrice" style="display:inline-block;margin-top:10px;background:var(--ink);color:var(--lime);font-weight:800;font-size:82px;letter-spacing:-3px;line-height:1;padding:10px 36px 20px;border-radius:24px">R$ 79,90<span style="font-size:56px;letter-spacing:0">/mês</span></div><div style="font-size:32px;font-weight:600;margin-top:12px">+ sabonete íntimo masculino de presente</div></div>
+    <div class="a c" id="m6" style="top:1690px"><img src="assets/mono.png" style="width:140px;margin:0 auto"></div>
+  </div>
+
+  <div class="noise"></div>
+</div>
+
+<script src="node_modules/@mojs/core/dist/mo.umd.js"></script>
+<script>
+const D = 20000, stage = document.getElementById('stage'), wipeHost = document.getElementById('wipeHost');
+const tl = new mojs.Timeline(), tl2 = new mojs.Timeline(); let ADD = x => tl.add(x); const add = x => ADD(x);
+const KN = [[0,0],[2500,2500],[4100,2900],[6400,5200],[7300,6200],[7820,6720],[15570,6720],[17850,9000],[21100,9850],[21550,10300],[24250,13000],[27900,13250],[28250,13600],[31000,16350],[31650,17000],[33950,19300],[34650,20000],[40000,20000]];
+const DL = 40000, HS = 6000, SH = 1200, DT = DL + SH; window.DUR = DT;
+const mapT = r => { for (let i = 1; i < KN.length; i++) if (r <= KN[i][0]) { const [r0,b0] = KN[i-1], [r1,b1] = KN[i]; return b0 + (b1-b0) * (r-r0) / Math.max(1, r1-r0); } return 20000; };
+const EZ = {}; const ez = n => EZ[n] || (EZ[n] = n === 'linear' ? (k => k) : mojs.easing[n.split('.')[0]][n.split('.')[1]]);
+const DEF = { o:1, x:0, y:0, s:1, r:0, c:1, sy:1 };
+const tracks = [], tracksB = [], tracksP = []; let CUR = tracks;
+function T(sel, keys) {
+  const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+  let prev = { ...DEF };
+  keys = keys.map(([t, p, e]) => { prev = { ...prev, ...p }; return [t, prev, e || 'expo.out']; });
+  CUR.push({ el, keys, useClip: keys.some(k => k[1].c !== 1) });
+}
+function sample(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+    const [t0, a] = keys[i-1], [t1, b, e] = keys[i];
+    const k = ez(e)((t - t0) / Math.max(1, t1 - t0)), o = {};
+    for (const p in b) o[p] = a[p] + (b[p] - a[p]) * k; return o;
+  }
+  return keys[keys.length-1][1];
+}
+function applyAll(t, list = tracks) {
+  for (const tr of list) {
+    const v = sample(tr.keys, t), st = tr.el.style;
+    st.opacity = v.o;
+    st.transform = `translate(${v.x}px,${v.y}px) rotate(${v.r}deg) scale(${v.s})` + (v.sy !== 1 ? ` scaleY(${v.sy})` : '');
+    if (tr.useClip) st.clipPath = `inset(0 ${(1 - v.c) * 100}% 0 0)`;
+  }
+}
+function IO(sel, tin, tout, from = { y:90 }, dur = 700, to = { y:-70 }) {
+  const k = [[tin, { o:0, x:0, y:0, s:1, r:0, ...from }], [tin + dur, { o:1, x:0, y:0, s:1, r:0 }, 'expo.out']];
+  if (tout != null) k.push([tout, {}], [tout + 420, { o:0, ...to }, 'cubic.in']);
+  T(sel, k);
+}
+// carimbo: entra grande e "bate" na tela
+function STAMP(sel, tin, tout, rot = 0) {
+  const k = [[tin, { o:0, s:3.2, r:rot - 8 }], [tin + 260, { o:1, s:0.92, r:rot }, 'cubic.in'], [tin + 420, { s:1 }, 'back.out']];
+  if (tout != null) k.push([tout, {}], [tout + 380, { o:0, s:1.3 }, 'cubic.in']);
+  T(sel, k);
+}
+const ring = (x, y, delay, r, opt = {}) => add(new mojs.Shape({ parent: opt.parent || stage, left:x, top:y, shape:'circle', fill:'none',
+  stroke: opt.color || '#D7E844', radius:{ [opt.r0 || 0]: r }, strokeWidth:{ [opt.sw || 16]: 0 }, opacity:{1:0}, duration: opt.dur || 1000, delay, easing:'cubic.out', isShowEnd:false }));
+const burst = (x, y, delay, r, n = 14, shape = ['circle','line'], parent = stage, colors = ['#D7E844','#F7F7F2']) => add(new mojs.Burst({
+  parent, left:x, top:y, radius:{ [r*0.25]: r }, count:n, timeline:{ delay }, isShowEnd:false,
+  children:{ shape, stroke:colors, fill:colors, radius:{ 16:0 }, strokeWidth:{ 6:0 }, duration:1000, easing:'cubic.out', degreeShift:'rand(-20,20)' } }));
+// confete: retângulos e círculos que voam e caem
+const confetti = (x, y, delay, r, n = 26, parent = stage, colors = ['#D7E844','#ffffff','#F2C94C']) => add(new mojs.Burst({
+  parent, left:x, top:y, radius:{ 0: r }, count:n, timeline:{ delay }, isShowEnd:false, degree:360,
+  children:{ shape:['rect','circle','rect','polygon'], fill:colors, stroke:'none', radius:'rand(8,18)', radiusY:'rand(4,10)',
+    angle:{ 0:'rand(-400,400)' }, y:{ 0:'rand(80,260)' }, opacity:{1:0}, scale:{1:0.6},
+    duration:'rand(1200,1700)', easing:'quad.out', degreeShift:'rand(-25,25)', delay:'rand(0,120)' } }));
+// fogos
+const firework = (x, y, delay, r, color) => { burst(x, y, delay, r, 18, ['line'], stage, [color, '#ffffff']); ring(x, y, delay, r * 0.7, { color, sw:4, dur:900 }); };
+
+// ===== S1  0 – 3.2s : "ASSINOU, GANHOU!"
+T('#rays1', [[0,{o:0,r:0}],[600,{o:1}],[3200,{r:40},'linear']]);
+firework(200, 300, 150, 200, '#D7E844'); firework(880, 380, 400, 230, '#F2C94C'); firework(760, 1500, 650, 200, '#ffffff');
+T('#m1', [[100,{o:0,s:0,r:-120}],[700,{o:1,s:1,r:0},'back.out'],[2900,{}],[3250,{o:0,y:-80},'cubic.in']]);
+IO('#k1', 400, 2900, { y:30 }, 600, { y:-40 });
+STAMP('#a1', 750, 2950, 0);
+STAMP('#a2', 1250, 3000, -4);
+confetti(540, 960, 1420, 620, 34); ring(540, 960, 1400, 560, { sw:20 });
+T('#s1', [[1420,{x:0,y:0}],[1470,{x:-14,y:8},'linear'],[1520,{x:12,y:-6},'linear'],[1570,{x:-6,y:4},'linear'],[1620,{x:0,y:0},'linear']]);
+IO('#a3', 1900, 2950, { y:40 }, 600, { y:-40 });
+
+// ===== S2  3.0 – 6.6s : fotos
+T('#p1', [[3000,{o:0,s:0.7,r:-5,y:300}],[3800,{o:1,s:1,r:0,y:0},'expo.out'],[6250,{}],[6700,{o:0,y:-400,s:0.9},'cubic.in']]);
+CUR = tracksP;
+T('#i3', [[3000,{s:1.3}],[5600,{s:1.06},'cubic.out']]);
+[[4,5250],[5,6350],[6,7450]].forEach(([n,t]) => T('#i'+n, [[t,{o:0,s:1.22}],[t+320,{o:1},'cubic.inout'],[t+1400,{s:1.05},'cubic.out']]));
+CUR = tracks;
+ring(540, 740, 3150, 700, { sw:14 });
+IO('#tagp', 3700, 6200, { x:-400, y:0 }, 700, { x:-400, y:0 });
+IO('#t21', 3650, 6200, { x:-300, y:0 }, 700, { x:300, y:0 });
+IO('#t22', 4000, 6250, { s:0.5, y:0 }, 800, { x:-300, y:0 });
+IO('#t23', 4450, 6300, { y:30 });
+burst(540, 1560, 4150, 520, 20);
+
+// ===== S2b  OFERTA (tempo real, sincronizado com a narração)
+CUR = tracksB; ADD = x => tl2.add(x);
+T('#lime2b', [[7700,{s:0}],[8150,{s:1},'cubic.inout']]);
+STAMP('#o1', 7950, null, 0);
+T('#o1', [[7950,{o:0,s:3.2,r:-8}],[8210,{o:1,s:0.92,r:0},'cubic.in'],[8370,{s:1},'back.out'],[9000,{}],[9250,{s:1.08},'sin.inout'],[9500,{s:1},'sin.inout']]);
+STAMP('#o2', 10100, null, -2);
+IO('#o3', 10450, null, { x:-900, y:0 }, 600);
+IO('#o4', 11900, null, { y:40 }, 500);
+T('#dash', [[12800,{o:0,s:0.4,r:0}],[13300,{o:1,s:1,r:40},'expo.out'],[15570,{r:140},'linear']]);
+T('#o5', [[12900,{o:0,s:3.2,r:-11}],[13160,{o:1,s:0.92,r:-3},'cubic.in'],[13320,{s:1},'back.out'],[13800,{}],[14000,{s:1.08},'sin.inout'],[14200,{s:1},'sin.inout']]);
+T('#o5m', [[14150,{o:0,s:2.6,r:8}],[14380,{o:1,s:0.94,r:-2},'cubic.in'],[14540,{s:1},'back.out']]);
+confetti(540, 1080, 13170, 650, 36, stage, ['#0B0C0E','#ffffff','#F2C94C']); ring(540, 1080, 13160, 560, { color:'#0B0C0E', sw:14 });
+confetti(540, 1080, 14400, 700, 30, stage, ['#0B0C0E','#ffffff','#F2C94C']); ring(540, 1080, 14390, 620, { color:'#0B0C0E', sw:10 });
+IO('#o6', 14750, null, { y:80 }, 600);
+T('#o7', [[14850,{o:0,s:0,r:-120}],[15300,{o:1,s:1,r:0},'back.out']]);
+T('#s2b', [[15300,{y:0}],[15570,{y:-1920},'cubic.in']]);
+T('#cpPrice', [[36050,{s:1}],[36300,{s:1.12},'back.out'],[37900,{}],[38200,{s:1},'cubic.inout']]);
+confetti(540, 1480, 36100, 560, 26, stage, ['#0B0C0E','#ffffff','#F2C94C']);
+CUR = tracks; ADD = x => tl.add(x);
+
+// ===== S3  6.6 – 10.2s : como funciona
+IO('#k3', 6750, 9850, { y:30 });
+IO('#t31', 6900, 9900, { s:0.4, y:0 }, 800);
+T('#line3', [[7300,{sy:0}],[8900,{sy:1},'cubic.inout'],[9850,{}],[10250,{o:0},'cubic.in']]);
+['#q1','#q2','#q3'].forEach((s,i) => { IO(s, 7300 + i*450, 9900 + i*60, { x:900, y:0 }, 800, { x:-900, y:0 }); ring(185, 700 + i*300, 7500 + i*450, 150, { sw:12 }); });
+
+// ===== S4  10.2 – 13.6s : presente abre
+T('#rays4', [[10200,{o:0,r:0}],[11050,{o:0}],[11400,{o:1},'cubic.out'],[13600,{r:30},'linear']]);
+T('#glow4', [[10200,{o:0,s:0.3}],[11050,{o:0,s:0.3}],[11500,{o:1,s:1.2},'expo.out'],[13250,{}],[13600,{o:0},'cubic.in']]);
+T('#box', [[10250,{o:0,y:500,s:0.7}],[10850,{o:1,y:0,s:1},'back.out'],
+  [10900,{r:-5},'sin.inout'],[10980,{r:5},'sin.inout'],[11050,{r:0},'sin.inout'],[13250,{}],[13600,{o:0,y:300},'cubic.in']]);
+T('#lid', [[10250,{o:0,y:500,s:0.7}],[10850,{o:1,y:0,s:1},'back.out'],
+  [10900,{r:-5},'sin.inout'],[10980,{r:5},'sin.inout'],[11050,{r:0,y:0},'sin.inout'],
+  [11450,{y:-330,x:-60,r:-22},'expo.out'],[13250,{}],[13600,{o:0,y:-700},'cubic.in']]);
+confetti(540, 740, 11080, 700, 40); firework(540, 640, 11100, 420, '#D7E844');
+T('#bottle', [[11100,{y:520}],[11800,{y:0},'back.out'],[13250,{}],[13600,{o:0,y:-300},'cubic.in']]);
+ring(540, 420, 11700, 330, { color:'#ffffff', sw:8 });
+IO('#k4', 11400, 13250, { y:30 });
+IO('#t41', 11550, 13300, { s:0.4, y:0 }, 700);
+STAMP('#t42', 11900, 13300, -3);
+IO('#t43', 12300, 13350, { y:40 });
+
+// ===== S5  13.6 – 16.9s : WhatsApp
+const SX = 110 + 860 - 30 - 55, SY = 400 + 1200 - 30 - 55; // centro do botão enviar
+IO('#t51', 13700, 16250, { y:40 });
+IO('#t52', 13850, 16300, { s:0.5, y:0 }, 800);
+T('#chatWrap', [[13650,{y:1400,r:6}],[14400,{y:0,r:0},'expo.out']]);
+T('#send', [[14900,{s:1}],[14980,{s:0.8},'cubic.out'],[15100,{s:1},'back.out']]);
+ring(SX, SY, 14950, 120, { color:'#ffffff', sw:8, dur:600 });
+T('#b1', [[15000,{o:0,y:60,s:0.8}],[15350,{o:1,y:0,s:1},'back.out']]);
+T('#dots', [[15400,{o:0,s:0.6}],[15550,{o:1,s:1},'back.out'],[15900,{}],[16000,{o:0}]]);
+T('#b2', [[16000,{o:0,y:60,s:0.8}],[16350,{o:1,y:0,s:1},'back.out']]);
+confetti(540, 760, 16050, 520, 30);
+// wipe verde a partir do botão enviar → tela final
+add(new mojs.Shape({ parent:wipeHost, left:SX, top:SY, shape:'circle', fill:'#D7E844', stroke:'none', radius:{0:2400}, duration:650, delay:16350, easing:'cubic.in', isShowStart:false }));
+
+// ===== S6  16.9 – 20s : contato
+const s6 = document.getElementById('s6');
+T(s6, [[16950,{o:0}],[16990,{o:1}]]);
+T('#w6', [[17000,{c:0,o:1}],[17600,{c:1},'cubic.inout']]);
+STAMP('#g6', 17350, null, -3);
+confetti(540, 600, 17550, 650, 34, s6, ['#0B0C0E','#ffffff','#F2C94C']);
+IO('#r1', 17700, null, { x:-900, y:0 }, 700);
+IO('#r2', 17850, null, { x: 900, y:0 }, 700);
+IO('#r3', 18000, null, { x:-900, y:0 }, 700);
+IO('#ig', 18300, null, { y:80 }, 700);
+IO('#cp', 18550, null, { y:30 });
+T('#m6', [[18600,{o:0,s:0,r:-120}],[19300,{o:1,s:1,r:0},'back.out']]);
+
+add(new mojs.Tween({ duration:D })); tl2.add(new mojs.Tween({ duration:DL }));
+
+const inbox = document.getElementById('inbox'), MSG = 'Quero assinar o plano!';
+const dots = [1,2,3].map(i => document.getElementById('d'+i));
+window.seek = (R) => {
+  const T0 = R < HS ? R : (R < HS + SH ? HS : R - SH);
+  const t = Math.min(mapT(T0), 19999);
+  applyAll(R, tracksP);
+  tl.setProgress(Math.min(t / D, 0.99999));
+  applyAll(t);
+  tl2.setProgress(Math.min(T0 / DL, 0.99999));
+  applyAll(T0, tracksB);
+  document.getElementById('s2b').style.visibility = (T0 >= 7690 && T0 <= 15580) ? 'visible' : 'hidden';
+  // digitação na caixa de mensagem
+  if (t < 14450 || t >= 14980) inbox.innerHTML = '<span class="ph">Mensagem</span>';
+  else { const n = Math.min(MSG.length, Math.floor((t - 14450) / 22)); inbox.innerHTML = MSG.slice(0, n) + '<span class="caret"></span>'; }
+  dots.forEach((d, i) => d.style.transform = `translateY(${-10 * Math.max(0, Math.sin((t / 140) - i * 0.9))}px)`);
+  const vis = { s1:[0,3300], s2:[2900,6900], s3:[6500,10400], s4:[10100,13700], s5:[13500,17000], s6:[16950,D+1] };
+  for (const id in vis) document.getElementById(id).style.visibility = (t >= vis[id][0] && t <= vis[id][1]) ? 'visible' : 'hidden';
+  wipeHost.style.visibility = (t >= 16300 && t <= 17000) ? 'visible' : 'hidden';
+};
+window.seek(0);
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(()=>{}))]).then(() => true);
+</script>
+</body>
+</html>
